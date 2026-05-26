@@ -1,0 +1,314 @@
+/* Importar fuente moderna y elegante */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* DEFINICIÓN DE VARIABLES DE COLOR (Tu Paleta) */
+:root {
+    --color-bow: #7E2625;        /* Rojo Lazo - Acentos y botones principales */
+    --color-warm-wood: #3C1B0F; /* Madera Cálida - Títulos y elementos oscuros */
+    --color-candle: #F1ECDB;     /* Vela - Fondo principal de tarjetas y inputs */
+    --color-leaf: #868859;       /* Verde Hoja - Iconos y estados */
+    --color-juniper: #292F17;    /* Enebro - Fondo del menú lateral y texto secundario oscuro */
+    --color-text-on-dark: #F1ECDB; /* Texto claro para fondos oscuros (Vela) */
+    --color-text-on-light: #292F17; /* Texto oscuro para fondos claros (Enebro) */
+    --color-bg-main: #EAE6D8;    /* Una variante muy sutil de Vela para el fondo general */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-on-light);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+/* Títulos con una fuente más elegante */
+h1, h2, h3, .brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+/* Contenedor del Dashboard tipo Aplicación */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- MENÚ LATERAL (SIDEBAR) --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--color-juniper);
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--color-bow); /* Acento rojo en el logo */
+    margin-bottom: 50px;
+    padding-left: 10px;
+}
+
+.brand i {
+    font-size: 28px;
+}
+
+.brand h2 {
+    font-size: 22px;
+    color: var(--color-text-on-dark);
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    color: var(--color-leaf); /* Verde Hoja para enlaces inactivos */
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.menu a:hover {
+    background-color: rgba(134, 136, 89, 0.1); /* Variación sutil de Verde Hoja */
+    color: var(--color-text-on-dark);
+}
+
+.menu a.active {
+    background-color: var(--color-bow); /* Rojo Lazo para enlace activo */
+    color: var(--color-text-on-dark);
+    box-shadow: 0 4px 15px rgba(126, 38, 37, 0.3);
+}
+
+.sidebar-footer {
+    font-size: 13px;
+    color: var(--color-leaf);
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+    flex-grow: 1;
+    padding: 50px;
+    overflow-y: auto;
+}
+
+/* Encabezado Superior */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.top-header h1 {
+    font-size: 32px;
+    color: var(--color-warm-wood); /* Madera Cálida para el título principal */
+}
+
+.top-header p {
+    font-size: 16px;
+    color: var(--color-leaf);
+    margin-top: 6px;
+}
+
+/* Perfil de usuario arriba a la derecha */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: var(--color-candle);
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.profile-info {
+    text-align: right;
+}
+
+.user-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-warm-wood);
+}
+
+.user-role {
+    font-size: 12px;
+    color: var(--color-leaf);
+}
+
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    background-color: var(--color-leaf);
+    color: var(--color-text-on-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+/* --- DISEÑO DE TARJETAS (GRID) --- */
+.grid-modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+}
+
+/* Estilo de cada tarjeta (Módulo) */
+.modulo {
+    background-color: var(--color-candle); /* Fondo de tarjeta color Vela */
+    padding: 35px;
+    border-radius: 28px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(134, 136, 89, 0.1); /* Borde sutil color Hoja */
+}
+
+.modulo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+}
+
+.modulo-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.modulo-header i {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--color-text-on-dark);
+}
+
+/* Colores de iconos basados en Verde Hoja y Enebro */
+.icon-ingreso { background-color: var(--color-leaf); }
+.icon-consumo { background-color: var(--color-juniper); }
+.icon-salida { background-color: var(--color-warm-wood); }
+
+.modulo h2 {
+    font-size: 20px;
+    color: var(--color-warm-wood);
+}
+
+/* Formulario e Inputs */
+label {
+    display: block;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-leaf);
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: #FAF8F2; /* Una variante aún más clara de Vela */
+    border: 1px solid rgba(134, 136, 89, 0.15);
+    border-radius: 14px;
+    font-size: 15px;
+    color: var(--color-text-on-light);
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: var(--color-leaf);
+    box-shadow: 0 0 0 4px rgba(134, 136, 89, 0.1);
+}
+
+/* Botones Modernizados con tu paleta */
+button {
+    width: 100%;
+    color: var(--color-text-on-dark);
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones principales usando Rojo Lazo y Verde Hoja */
+.btn-ingreso {
+    background-color: var(--color-bow);
+    box-shadow: 0 5px 15px rgba(126, 38, 37, 0.2);
+}
+.btn-ingreso:hover {
+    background-color: #6A201F; /* Rojo Lazo un poco más oscuro */
+}
+
+.btn-consumo {
+    background-color: var(--color-leaf);
+    box-shadow: 0 5px 15px rgba(134, 136, 89, 0.2);
+}
+.btn-consumo:hover {
+    background-color: #71734B; /* Verde Hoja un poco más oscuro */
+}
+
+.btn-salida {
+    background-color: var(--color-warm-wood);
+    box-shadow: 0 5px 15px rgba(60, 27, 15, 0.2);
+}
+.btn-salida:hover {
+    background-color: #2F150C; /* Madera Cálida un poco más oscura */
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        padding: 25px;
+    }
+    .main-content {
+        padding: 30px;
+    }
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .grid-modulos {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Hotelera - Marusya Design Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-hotel"></i>
+                <h2>HotelMarusya</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active"><i class="fa-solid fa-chart-pie"></i> Panel Principal</a>
+                <a href="#modulo-checkin"><i class="fa-solid fa-user-plus"></i> Registrar Ingreso</a>
+                <a href="#modulo-consumo"><i class="fa-solid fa-concierge-bell"></i> Cargar Consumo</a>
+                <a href="#modulo-checkout"><i class="fa-solid fa-receipt"></i> Salida</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>© 2026 Hotel Management</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Sistema de Gestión Hotelera</h1>
+                    <p>Reservas, Ingresos, Consumos y Salidas</p>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-info">
+                        <span class="user-name">Recepcionista</span>
+                        <span class="user-role">Turno Mañana</span>
+                    </div>
+                    <div class="profile-avatar">🏨</div>
+                </div>
+            </header>
+
+            <div class="grid-modulos">
+                
+                <section id="modulo-checkin" class="modulo">
+                    <div class="modulo-header">
+                        <i class="fa-solid fa-user-plus icon-ingreso"></i>
+                        <h2>Registrar Ingreso</h2>
+                    </div>
+                    <form id="form-checkin">
+                        <label for="nombre">Nombre del Huésped</label>
+                        <input type="text" id="nombre" required placeholder="Nombre completo">
+
+                        <label for="habitacion">Número de Habitación</label>
+                        <input type="number" id="habitacion" required placeholder="Ej: 101">
+
+                        <label for="fecha-ingreso">Fecha de Ingreso</label>
+                        <input type="date" id="fecha-ingreso" required>
+
+                        <button type="submit" class="btn-ingreso">Confirmar Ingreso</button>
+                    </form>
+                </section>
+
+                <section id="modulo-consumo" class="modulo">
+                    <div class="modulo-header">
+                        <i class="fa-solid fa-concierge-bell icon-consumo"></i>
+                        <h2>Registrar Consumo</h2>
+                    </div>
+                    <form id="form-consumo">
+                        <label for="num-hab-consumo">Número de Habitación</label>
+                        <input type="number" id="num-hab-consumo" required placeholder="Ej: 101">
+
+                        <label for="servicio">Concepto del Consumo</label>
+                        <select id="servicio">
+                            <option value="Minibar">Minibar / Bebidas</option>
+                            <option value="Restaurante">Restaurante / Comidas</option>
+                            <option value="Lavanderia">Servicio de Lavandería</option>
+                        </select>
+
+                        <label for="monto">Valor del Consumo ($)</label>
+                        <input type="number" id="monto" required placeholder="Valor en pesos">
+
+                        <button type="submit" class="btn-consumo">Cargar Consumo</button>
+                    </form>
+                </section>
+
+                <section id="modulo-checkout" class="modulo">
+                    <div class="modulo-header">
+                        <i class="fa-solid fa-receipt icon-salida"></i>
+                        <h2>Salida</h2>
+                    </div>
+                    <form id="form-checkout">
+                        <label for="num-hab-salida">Número de Habitación</label>
+                        <input type="number" id="num-hab-salida" required placeholder="Ej: 101">
+
+                        <button type="submit" class="btn-salida">Generar Cuenta y Facturar</button>
+                    </form>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

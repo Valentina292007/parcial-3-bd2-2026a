@@ -3,9 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión Hotelera - Marusya Design Style</title>
+    <title>Gestión Hotelera - Hotel Brisa Colombia</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Panel Principal - Bienvenida */
+        .panel-bienvenida {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .panel-bienvenida h2 {
+            font-size: 36px;
+            color: var(--color-warm-wood);
+            margin-bottom: 10px;
+        }
+
+        .panel-bienvenida .slogan {
+            font-size: 18px;
+            color: var(--color-leaf);
+            font-style: italic;
+            margin-bottom: 35px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hotel-imagen-wrapper {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+            border: 1px solid rgba(134, 136, 89, 0.15);
+        }
+
+        .hotel-imagen-wrapper img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Ocultar/mostrar secciones según navegación */
+        .seccion-vista {
+            display: none;
+        }
+        .seccion-vista.activa {
+            display: block;
+        }
+
+        /* El grid solo se usa dentro de las secciones de módulos individuales */
+        .modulo-individual {
+            max-width: 480px;
+        }
+    </style>
 </head>
 <body>
 
@@ -17,10 +70,10 @@
                 <h2>HotelMarusya</h2>
             </div>
             <nav class="menu">
-                <a href="#" class="active"><i class="fa-solid fa-chart-pie"></i> Panel Principal</a>
-                <a href="#modulo-checkin"><i class="fa-solid fa-user-plus"></i> Registrar Ingreso</a>
-                <a href="#modulo-consumo"><i class="fa-solid fa-concierge-bell"></i> Cargar Consumo</a>
-                <a href="#modulo-checkout"><i class="fa-solid fa-receipt"></i> Salida</a>
+                <a href="#" class="active" data-seccion="panel"><i class="fa-solid fa-chart-pie"></i> Panel Principal</a>
+                <a href="#" data-seccion="checkin"><i class="fa-solid fa-user-plus"></i> Registrar Ingreso</a>
+                <a href="#" data-seccion="consumo"><i class="fa-solid fa-concierge-bell"></i> Cargar Consumo</a>
+                <a href="#" data-seccion="checkout"><i class="fa-solid fa-receipt"></i> Salida</a>
             </nav>
             <div class="sidebar-footer">
                 <p>© 2026 Hotel Management</p>
@@ -42,9 +95,23 @@
                 </div>
             </header>
 
-            <div class="grid-modulos">
-                
-                <section id="modulo-checkin" class="modulo">
+            <!-- PANEL PRINCIPAL -->
+            <div id="seccion-panel" class="seccion-vista activa">
+                <div class="panel-bienvenida">
+                    <h2>Bienvenido al Hotel Brisa Colombia</h2>
+                    <p class="slogan">Descansa, respira y disfruta.</p>
+                    <div class="hotel-imagen-wrapper">
+                        <img 
+                            src="hotel_brisa_colombia.jpg" 
+                            alt="Fachada Hotel Brisa Colombia"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓDULO REGISTRAR INGRESO -->
+            <div id="seccion-checkin" class="seccion-vista">
+                <section class="modulo modulo-individual">
                     <div class="modulo-header">
                         <i class="fa-solid fa-user-plus icon-ingreso"></i>
                         <h2>Registrar Ingreso</h2>
@@ -62,8 +129,11 @@
                         <button type="submit" class="btn-ingreso">Confirmar Ingreso</button>
                     </form>
                 </section>
+            </div>
 
-                <section id="modulo-consumo" class="modulo">
+            <!-- MÓDULO CARGAR CONSUMO -->
+            <div id="seccion-consumo" class="seccion-vista">
+                <section class="modulo modulo-individual">
                     <div class="modulo-header">
                         <i class="fa-solid fa-concierge-bell icon-consumo"></i>
                         <h2>Registrar Consumo</h2>
@@ -85,8 +155,11 @@
                         <button type="submit" class="btn-consumo">Cargar Consumo</button>
                     </form>
                 </section>
+            </div>
 
-                <section id="modulo-checkout" class="modulo">
+            <!-- MÓDULO SALIDA -->
+            <div id="seccion-checkout" class="seccion-vista">
+                <section class="modulo modulo-individual">
                     <div class="modulo-header">
                         <i class="fa-solid fa-receipt icon-salida"></i>
                         <h2>Salida</h2>
@@ -98,10 +171,31 @@
                         <button type="submit" class="btn-salida">Generar Cuenta y Facturar</button>
                     </form>
                 </section>
-
             </div>
+
         </main>
     </div>
+
+    <script>
+        // Navegación entre secciones
+        const enlaces = document.querySelectorAll('.menu a');
+        const secciones = document.querySelectorAll('.seccion-vista');
+
+        enlaces.forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                e.preventDefault();
+                const seccion = this.dataset.seccion;
+
+                // Actualizar enlace activo
+                enlaces.forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+
+                // Mostrar sección correspondiente
+                secciones.forEach(s => s.classList.remove('activa'));
+                document.getElementById('seccion-' + seccion).classList.add('activa');
+            });
+        });
+    </script>
 
     <script src="app.js"></script>
 </body>

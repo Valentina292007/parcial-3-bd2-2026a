@@ -312,3 +312,106 @@ button {
         grid-template-columns: 1fr;
     }
 }
+/* =====================================
+   ESTILOS DEL CARRUSEL DE INSTALACIONES
+   ===================================== */
+.carrusel-seccion {
+    margin: 50px 0;
+    text-align: center;
+}
+
+.carrusel-titulo {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.carrusel-container {
+    position: relative;
+    max-width: 800px; /* Ancho máximo del carrusel */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.carrusel-slides {
+    position: relative;
+    width: 100%;
+    height: 450px; /* Altura de la zona de fotos */
+    background-color: #f0f0f0;
+}
+
+.slide-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    z-index: 1;
+}
+
+/* Solo el slide que tenga la clase 'activa' se va a mostrar */
+.slide-item.activa {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que la foto se adapte sin deformarse */
+}
+
+/* Letrero encima de la foto */
+.slide-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 18px;
+    z-index: 3;
+    backdrop-filter: blur(5px);
+}
+
+/* Botones (Flechas) */
+.carrusel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border: none;
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.carrusel-control:hover {
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+    color: #000;
+}
+
+.carrusel-control.prev {
+    left: 20px;
+}
+
+.carrusel-control.next {
+    right: 20px;
+}

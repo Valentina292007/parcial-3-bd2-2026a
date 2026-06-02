@@ -46,6 +46,65 @@
             height: auto;
         }
 
+
+        /* Sección Servicios */
+        .servicios-seccion {
+            width: 100%;
+            max-width: 100%;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .servicios-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--color-warm-wood);
+            margin-bottom: 35px;
+        }
+
+        .servicios-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .servicio-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100px;
+        }
+
+        .servicio-icono {
+            width: 75px;
+            height: 75px;
+            background-color: var(--color-candle);
+            border: 1px solid rgba(134, 136, 89, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--color-bow);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .servicio-item:hover .servicio-icono {
+            background-color: var(--color-bow);
+            color: var(--color-text-on-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(126, 38, 37, 0.2);
+        }
+
+        .servicio-item span {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-leaf);
+        }
+
         /* Ocultar/mostrar secciones según navegación */
         .seccion-vista {
             display: none;
@@ -67,11 +126,13 @@
         <aside class="sidebar">
             <div class="brand">
                 <i class="fa-solid fa-hotel"></i>
-                <h2>HotelMarusya</h2>
+                <h2>Hotel Brisa Colombia</h2>
             </div>
             <nav class="menu">
                 <a href="#" class="active" data-seccion="panel"><i class="fa-solid fa-chart-pie"></i> Panel Principal</a>
+                <a href="#" data-seccion="precios"><i class="fa-solid fa-tags"></i> Precios</a>
                 <a href="#" data-seccion="checkin"><i class="fa-solid fa-user-plus"></i> Registrar Ingreso</a>
+                <a href="#" data-seccion="parqueadero"><i class="fa-solid fa-square-parking"></i> Parqueadero</a>
                 <a href="#" data-seccion="consumo"><i class="fa-solid fa-concierge-bell"></i> Cargar Consumo</a>
                 <a href="#" data-seccion="checkout"><i class="fa-solid fa-receipt"></i> Salida</a>
             </nav>
@@ -102,9 +163,104 @@
                     <p class="slogan">Descansa, respira y disfruta.</p>
                     <div class="hotel-imagen-wrapper">
                         <img 
-                            src="hotel_brisa_colombia.jpg" 
+                            src="imagenes/hotel_brisa_colombia.jpg" 
                             alt="Fachada Hotel Brisa Colombia"
                         >
+                    </div>
+                </div>
+
+                <!-- SECCIÓN SERVICIOS -->
+                <div class="servicios-seccion">
+                    <h3 class="servicios-titulo">Servicios que otorgamos</h3>
+                    <div class="servicios-grid">
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span>Restaurante</span>
+                        </div>
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-martini-glass-citrus"></i>
+                            </div>
+                            <span>Bar & Bebidas</span>
+                        </div>
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-person-swimming"></i>
+                            </div>
+                            <span>Piscina</span>
+                        </div>
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+                            <span>Spa</span>
+                        </div>
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <span>Gimnasio</span>
+                        </div>
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-square-parking"></i>
+                            </div>
+                            <span>Parqueadero</span>
+                        </div>
+                        <div class="servicio-item">
+                            <div class="servicio-icono">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span>WiFi Gratis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="carrusel-seccion">
+                    <h3 class="carrusel-titulo">Conoce Nuestras Instalaciones</h3>
+                    <div class="carrusel-container">
+                        <div class="carrusel-slides">
+                            
+                            <div class="slide-item activa">
+                                <img src="imagenes/habitacion_1_hotel.jpg" alt="Habitación Estándar">
+                                <div class="slide-caption">Habitaciones Confortables</div>
+                            </div>
+
+                            <div class="slide-item">
+                                <img src="imagenes/habitacion_2_hotel.jpg" alt="Habitación Confort">
+                                <div class="slide-caption">Espacios Modernos</div>
+                            </div>
+
+                            <div class="slide-item">
+                                <img src="imagenes/habitacion_parejas_hotel.jpg" alt="Habitación Parejas">
+                                <div class="slide-caption">Suites Románticas</div>
+                            </div>
+
+                            <div class="slide-item">
+                                <img src="imagenes/habitaciones_vip_hotel.jpg" alt="Habitación VIP">
+                                <div class="slide-caption">Experiencia VIP Exclusiva</div>
+                            </div>
+
+                            <div class="slide-item">
+                                <img src="imagenes/gimnasio_hotel.jpg" alt="Gimnasio del Hotel">
+                                <div class="slide-caption">Gimnasio Equipado</div>
+                            </div>
+
+                            <div class="slide-item">
+                                <img src="imagenes/spa_hotel.jpg" alt="Spa del Hotel">
+                                <div class="slide-caption">Zona de Relajación y Spa</div>
+                            </div>
+
+                            <div class="slide-item">
+                                <img src="imagenes/pisina_hotel.jpg" alt="Piscina del Hotel">
+                                <div class="slide-caption">Piscina y Solárium</div>
+                            </div>
+
+                        </div>
+
+                        <button class="carrusel-control prev" id="btn-carrusel-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="carrusel-control next" id="btn-carrusel-next"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                 </div>
             </div>

@@ -46,7 +46,6 @@
             height: auto;
         }
 
-
         /* Sección Servicios */
         .servicios-seccion {
             width: 100%;
@@ -103,6 +102,210 @@
             font-size: 13px;
             font-weight: 500;
             color: var(--color-leaf);
+        }
+
+        /* ===== SECCIÓN PRECIOS ===== */
+        .precios-container {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .precios-bloque h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--color-warm-wood);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(126, 38, 37, 0.15);
+        }
+
+        .precios-tarjetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .precio-tarjeta {
+            background-color: var(--color-candle);
+            border: 1px solid rgba(134, 136, 89, 0.2);
+            border-radius: 18px;
+            padding: 20px 24px;
+            min-width: 180px;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .precio-tarjeta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .precio-tarjeta .tipo {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-leaf);
+            margin-bottom: 8px;
+        }
+
+        .precio-tarjeta .valor {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--color-bow);
+            font-weight: 600;
+        }
+
+        .precio-tarjeta .nota {
+            font-size: 12px;
+            color: var(--color-leaf);
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        .precio-tarjeta.destacado {
+            background-color: var(--color-bow);
+            border-color: var(--color-bow);
+        }
+
+        .precio-tarjeta.destacado .tipo,
+        .precio-tarjeta.destacado .valor,
+        .precio-tarjeta.destacado .nota {
+            color: var(--color-text-on-dark);
+        }
+
+        /* Calculador */
+        .calculador {
+            background-color: var(--color-candle);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid rgba(134, 136, 89, 0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .calculador h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--color-warm-wood);
+            margin-bottom: 20px;
+        }
+
+        .calc-fila {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .calc-fila .calc-campo {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .calc-resultado {
+            background-color: var(--color-juniper);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calc-resultado span {
+            color: var(--color-text-on-dark);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .calc-resultado .total-valor {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--color-candle);
+            font-weight: 600;
+        }
+
+        .btn-registrar-calculo {
+            width: 100%;
+            margin-top: 20px;
+            padding: 18px;
+            background-color: var(--color-leaf);
+            color: var(--color-text-on-dark);
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(134, 136, 89, 0.25);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-registrar-calculo:hover {
+            background-color: #71734B;
+            transform: translateY(-2px);
+        }
+
+        /* Toast de confirmación */
+        .toast-confirmacion {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-juniper);
+            color: var(--color-text-on-dark);
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .toast-confirmacion.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Resumen en consumos */
+        .resumen-registro {
+            background-color: var(--color-candle);
+            border: 1px solid rgba(134, 136, 89, 0.2);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .resumen-registro.visible {
+            display: block;
+        }
+
+        .resumen-registro h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-warm-wood);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .resumen-fila {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--color-leaf);
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(134,136,89,0.1);
+        }
+
+        .resumen-fila:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: var(--color-bow);
+            font-size: 15px;
+            margin-top: 6px;
         }
 
         /* Ocultar/mostrar secciones según navegación */
@@ -162,10 +365,7 @@
                     <h2>Bienvenido al Hotel Brisa Colombia</h2>
                     <p class="slogan">Descansa, respira y disfruta.</p>
                     <div class="hotel-imagen-wrapper">
-                        <img 
-                            src="imagenes/hotel_brisa_colombia.jpg" 
-                            alt="Fachada Hotel Brisa Colombia"
-                        >
+                        <img src="imagenes/hotel_brisa_colombia.jpg" alt="Fachada Hotel Brisa Colombia">
                     </div>
                 </div>
 
@@ -174,94 +374,201 @@
                     <h3 class="servicios-titulo">Servicios que otorgamos</h3>
                     <div class="servicios-grid">
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-utensils"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-utensils"></i></div>
                             <span>Restaurante</span>
                         </div>
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-martini-glass-citrus"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-martini-glass-citrus"></i></div>
                             <span>Bar & Bebidas</span>
                         </div>
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-person-swimming"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-person-swimming"></i></div>
                             <span>Piscina</span>
                         </div>
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-spa"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-spa"></i></div>
                             <span>Spa</span>
                         </div>
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-dumbbell"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-dumbbell"></i></div>
                             <span>Gimnasio</span>
                         </div>
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-square-parking"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-square-parking"></i></div>
                             <span>Parqueadero</span>
                         </div>
                         <div class="servicio-item">
-                            <div class="servicio-icono">
-                                <i class="fa-solid fa-wifi"></i>
-                            </div>
+                            <div class="servicio-icono"><i class="fa-solid fa-wifi"></i></div>
                             <span>WiFi Gratis</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- CARRUSEL -->
                 <div class="carrusel-seccion">
                     <h3 class="carrusel-titulo">Conoce Nuestras Instalaciones</h3>
                     <div class="carrusel-container">
                         <div class="carrusel-slides">
-                            
                             <div class="slide-item activa">
                                 <img src="imagenes/habitacion_1_hotel.jpg" alt="Habitación Estándar">
                                 <div class="slide-caption">Habitaciones Confortables</div>
                             </div>
-
                             <div class="slide-item">
                                 <img src="imagenes/habitacion_2_hotel.jpg" alt="Habitación Confort">
                                 <div class="slide-caption">Espacios Modernos</div>
                             </div>
-
                             <div class="slide-item">
                                 <img src="imagenes/habitacion_parejas_hotel.jpg" alt="Habitación Parejas">
                                 <div class="slide-caption">Suites Románticas</div>
                             </div>
-
                             <div class="slide-item">
                                 <img src="imagenes/habitaciones_vip_hotel.jpg" alt="Habitación VIP">
                                 <div class="slide-caption">Experiencia VIP Exclusiva</div>
                             </div>
-
                             <div class="slide-item">
                                 <img src="imagenes/gimnasio_hotel.jpg" alt="Gimnasio del Hotel">
                                 <div class="slide-caption">Gimnasio Equipado</div>
                             </div>
-
                             <div class="slide-item">
                                 <img src="imagenes/spa_hotel.jpg" alt="Spa del Hotel">
                                 <div class="slide-caption">Zona de Relajación y Spa</div>
                             </div>
-
                             <div class="slide-item">
                                 <img src="imagenes/pisina_hotel.jpg" alt="Piscina del Hotel">
                                 <div class="slide-caption">Piscina y Solárium</div>
                             </div>
-
                         </div>
-
                         <button class="carrusel-control prev" id="btn-carrusel-prev"><i class="fa-solid fa-chevron-left"></i></button>
                         <button class="carrusel-control next" id="btn-carrusel-next"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN PRECIOS -->
+            <div id="seccion-precios" class="seccion-vista">
+                <div class="precios-container">
+
+                    <!-- Habitaciones -->
+                    <div class="precios-bloque">
+                        <h3><i class="fa-solid fa-bed" style="margin-right:10px;color:var(--color-bow)"></i>Habitaciones</h3>
+                        <div class="precios-tarjetas">
+                            <div class="precio-tarjeta">
+                                <div class="tipo">Normal · 1 Persona</div>
+                                <div class="valor">$85.000</div>
+                                <div class="nota">por reserva</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo">Normal · 2 Personas</div>
+                                <div class="valor">$170.000</div>
+                                <div class="nota">por reserva</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo">Normal · Pareja</div>
+                                <div class="valor">$230.000</div>
+                                <div class="nota">por reserva</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo">VIP · 1 Persona</div>
+                                <div class="valor">$200.000</div>
+                                <div class="nota">por reserva</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo">VIP · 2 Personas</div>
+                                <div class="valor">$340.000</div>
+                                <div class="nota">por reserva</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estadía -->
+                    <div class="precios-bloque">
+                        <h3><i class="fa-solid fa-clock" style="margin-right:10px;color:var(--color-bow)"></i>Tiempo de Estadía</h3>
+                        <div class="precios-tarjetas">
+                            <div class="precio-tarjeta">
+                                <div class="tipo">Día Completo</div>
+                                <div class="valor">$50.000</div>
+                                <div class="nota">por día</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo">Medio Día</div>
+                                <div class="valor">$25.000</div>
+                                <div class="nota">por medio día</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Servicios adicionales -->
+                    <div class="precios-bloque">
+                        <h3><i class="fa-solid fa-star" style="margin-right:10px;color:var(--color-bow)"></i>Servicios Adicionales</h3>
+                        <div class="precios-tarjetas">
+                            <div class="precio-tarjeta">
+                                <div class="tipo"><i class="fa-solid fa-person-swimming"></i> Piscina</div>
+                                <div class="valor">$20.000</div>
+                                <div class="nota">por persona</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo"><i class="fa-solid fa-dumbbell"></i> Gimnasio</div>
+                                <div class="valor">$25.000</div>
+                                <div class="nota">por persona</div>
+                            </div>
+                            <div class="precio-tarjeta">
+                                <div class="tipo"><i class="fa-solid fa-spa"></i> Spa</div>
+                                <div class="valor">$40.000</div>
+                                <div class="nota">por persona</div>
+                            </div>
+                            <div class="precio-tarjeta destacado">
+                                <div class="tipo">⭐ Cupo Todo Incluido</div>
+                                <div class="valor">$70.000</div>
+                                <div class="nota">por persona · piscina + gym + spa</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculador -->
+                    <div class="calculador">
+                        <h3><i class="fa-solid fa-calculator" style="margin-right:10px;color:var(--color-bow)"></i>Calculador de Estadía</h3>
+                        <div class="calc-fila">
+                            <div class="calc-campo">
+                                <label for="calc-habitacion">Tipo de Habitación</label>
+                                <select id="calc-habitacion">
+                                    <option value="85000">Normal · 1 Persona — $85.000</option>
+                                    <option value="170000">Normal · 2 Personas — $170.000</option>
+                                    <option value="230000">Normal · Pareja — $230.000</option>
+                                    <option value="200000">VIP · 1 Persona — $200.000</option>
+                                    <option value="340000">VIP · 2 Personas — $340.000</option>
+                                </select>
+                            </div>
+                            <div class="calc-campo">
+                                <label for="calc-estadia">Tipo de Estadía</label>
+                                <select id="calc-estadia">
+                                    <option value="50000">Día Completo — $50.000</option>
+                                    <option value="25000">Medio Día — $25.000</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="calc-fila">
+                            <div class="calc-campo">
+                                <label for="calc-dias">Número de Días / Medios días</label>
+                                <input type="number" id="calc-dias" value="1" min="1" placeholder="Ej: 2">
+                            </div>
+                            <div class="calc-campo">
+                                <label for="calc-cupo">¿Incluir Cupo Todo Incluido?</label>
+                                <select id="calc-cupo">
+                                    <option value="0">No</option>
+                                    <option value="70000">Sí · 1 persona — $70.000</option>
+                                    <option value="140000">Sí · 2 personas — $140.000</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="calc-resultado">
+                            <span>Total Estimado:</span>
+                            <span class="total-valor" id="calc-total">$85.000</span>
+                        </div>
+                        <button type="button" class="btn-registrar-calculo" onclick="registrarCalculo()">
+                            <i class="fa-solid fa-check"></i> Registrar y Continuar a Consumos
+                        </button>
+                    </div>
+
                 </div>
             </div>
 
@@ -287,6 +594,17 @@
                 </section>
             </div>
 
+            <!-- MÓDULO PARQUEADERO (pendiente) -->
+            <div id="seccion-parqueadero" class="seccion-vista">
+                <section class="modulo modulo-individual">
+                    <div class="modulo-header">
+                        <i class="fa-solid fa-square-parking icon-consumo"></i>
+                        <h2>Parqueadero</h2>
+                    </div>
+                    <p style="color:var(--color-leaf); margin-top:10px;">Sección en construcción.</p>
+                </section>
+            </div>
+
             <!-- MÓDULO CARGAR CONSUMO -->
             <div id="seccion-consumo" class="seccion-vista">
                 <section class="modulo modulo-individual">
@@ -294,16 +612,32 @@
                         <i class="fa-solid fa-concierge-bell icon-consumo"></i>
                         <h2>Registrar Consumo</h2>
                     </div>
+                    <!-- Resumen de reserva registrada -->
+                    <div class="resumen-registro" id="resumen-consumo">
+                        <h4><i class="fa-solid fa-clipboard-check" style="margin-right:8px;color:var(--color-bow)"></i>Reserva Registrada</h4>
+                        <div class="resumen-fila"><span>Habitación</span><span id="res-habitacion">—</span></div>
+                        <div class="resumen-fila"><span>Estadía</span><span id="res-estadia">—</span></div>
+                        <div class="resumen-fila"><span>Días</span><span id="res-dias">—</span></div>
+                        <div class="resumen-fila"><span>Cupo Todo Incluido</span><span id="res-cupo">—</span></div>
+                        <div class="resumen-fila"><span>Total Habitación</span><span id="res-total">—</span></div>
+                    </div>
+
                     <form id="form-consumo">
                         <label for="num-hab-consumo">Número de Habitación</label>
                         <input type="number" id="num-hab-consumo" required placeholder="Ej: 101">
 
                         <label for="servicio">Concepto del Consumo</label>
-                        <select id="servicio">
-                            <option value="Minibar">Minibar / Bebidas</option>
-                            <option value="Restaurante">Restaurante / Comidas</option>
-                            <option value="Lavanderia">Servicio de Lavandería</option>
+                        <select id="servicio" onchange="actualizarMonto()">
+                            <option value="Minibar|0">Minibar / Bebidas</option>
+                            <option value="Restaurante|0">Restaurante / Comidas</option>
+                            <option value="Lavanderia|0">Servicio de Lavandería</option>
+                            <option value="Piscina|20000">Piscina — $20.000 por persona</option>
+                            <option value="Gimnasio|25000">Gimnasio — $25.000 por persona</option>
+                            <option value="Spa|40000">Spa — $40.000 por persona</option>
                         </select>
+
+                        <label for="personas-consumo" id="label-personas" style="display:none">Número de Personas</label>
+                        <input type="number" id="personas-consumo" placeholder="Ej: 2" min="1" value="1" style="display:none">
 
                         <label for="monto">Valor del Consumo ($)</label>
                         <input type="number" id="monto" required placeholder="Valor en pesos">
@@ -333,20 +667,91 @@
     </div>
 
     <script>
+        // Calculador de precios
+        function calcularTotal() {
+            const habitacion = parseInt(document.getElementById('calc-habitacion').value || 0);
+            const estadia   = parseInt(document.getElementById('calc-estadia').value   || 0);
+            const dias      = parseInt(document.getElementById('calc-dias').value      || 1);
+            const cupo      = parseInt(document.getElementById('calc-cupo').value      || 0);
+            const total     = habitacion + (estadia * dias) + cupo;
+            document.getElementById('calc-total').textContent = '$' + total.toLocaleString('es-CO');
+        }
+
+        ['calc-habitacion','calc-estadia','calc-dias','calc-cupo'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('change', calcularTotal);
+                el.addEventListener('input',  calcularTotal);
+            }
+        });
+
+        // Consumo: mostrar personas y calcular monto automático
+        function actualizarMonto() {
+            const select   = document.getElementById('servicio');
+            const partes   = select.value.split('|');
+            const precio   = parseInt(partes[1] || 0);
+            const labelP   = document.getElementById('label-personas');
+            const inputP   = document.getElementById('personas-consumo');
+            const inputM   = document.getElementById('monto');
+
+            if (precio > 0) {
+                labelP.style.display = 'block';
+                inputP.style.display = 'block';
+                inputM.value = precio * parseInt(inputP.value || 1);
+            } else {
+                labelP.style.display = 'none';
+                inputP.style.display = 'none';
+                inputM.value = '';
+            }
+        }
+
+        const inputPersonas = document.getElementById('personas-consumo');
+        if (inputPersonas) inputPersonas.addEventListener('input', actualizarMonto);
+
+        // Registrar cálculo y pasar a consumos
+        function registrarCalculo() {
+            const habSelect  = document.getElementById('calc-habitacion');
+            const estSelect  = document.getElementById('calc-estadia');
+            const dias       = document.getElementById('calc-dias').value;
+            const cupoSelect = document.getElementById('calc-cupo');
+            const total      = document.getElementById('calc-total').textContent;
+
+            // Mostrar resumen en consumos
+            document.getElementById('res-habitacion').textContent = habSelect.options[habSelect.selectedIndex].text;
+            document.getElementById('res-estadia').textContent    = estSelect.options[estSelect.selectedIndex].text;
+            document.getElementById('res-dias').textContent       = dias + (dias == 1 ? ' día' : ' días');
+            document.getElementById('res-cupo').textContent       = cupoSelect.value == '0' ? 'No' : cupoSelect.options[cupoSelect.selectedIndex].text;
+            document.getElementById('res-total').textContent      = total;
+            document.getElementById('resumen-consumo').classList.add('visible');
+
+            // Navegar a consumos
+            document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+            document.querySelector('[data-seccion="consumo"]').classList.add('active');
+            document.querySelectorAll('.seccion-vista').forEach(s => s.classList.remove('activa'));
+            document.getElementById('seccion-consumo').classList.add('activa');
+
+            // Toast de confirmación
+            const toast = document.createElement('div');
+            toast.className = 'toast-confirmacion';
+            toast.innerHTML = '<i class="fa-solid fa-circle-check" style="margin-right:8px;color:#86efac"></i> Reserva registrada correctamente';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('visible'), 100);
+            setTimeout(() => {
+                toast.classList.remove('visible');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
         // Navegación entre secciones
-        const enlaces = document.querySelectorAll('.menu a');
+        const enlaces  = document.querySelectorAll('.menu a');
         const secciones = document.querySelectorAll('.seccion-vista');
 
         enlaces.forEach(enlace => {
             enlace.addEventListener('click', function(e) {
                 e.preventDefault();
                 const seccion = this.dataset.seccion;
-
-                // Actualizar enlace activo
                 enlaces.forEach(a => a.classList.remove('active'));
                 this.classList.add('active');
-
-                // Mostrar sección correspondiente
                 secciones.forEach(s => s.classList.remove('activa'));
                 document.getElementById('seccion-' + seccion).classList.add('activa');
             });

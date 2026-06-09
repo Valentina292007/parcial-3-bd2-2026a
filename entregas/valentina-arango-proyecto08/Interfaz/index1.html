@@ -6,758 +6,1356 @@
     <title>Gestión Hotelera - Hotel Brisa Colombia</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-        /* Panel Principal - Bienvenida */
-        .panel-bienvenida {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px 0 10px;
-        }
+        .panel-bienvenida { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px 0 10px; }
+        .panel-bienvenida h2 { font-size:36px; color:var(--color-warm-wood); margin-bottom:10px; }
+        .panel-bienvenida .slogan { font-size:18px; color:var(--color-leaf); font-style:italic; margin-bottom:35px; font-family:'Playfair Display',serif; }
+        .hotel-imagen-wrapper { width:100%; max-width:100%; border-radius:24px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,0.10); border:1px solid rgba(134,136,89,0.15); }
+        .hotel-imagen-wrapper img { display:block; width:100%; height:auto; }
 
-        .panel-bienvenida h2 {
-            font-size: 36px;
-            color: var(--color-warm-wood);
-            margin-bottom: 10px;
-        }
+        .servicios-seccion { width:100%; max-width:100%; margin-top:50px; text-align:center; }
+        .servicios-titulo { font-family:'Playfair Display',serif; font-size:26px; color:var(--color-warm-wood); margin-bottom:35px; }
+        .servicios-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; }
+        .servicio-item { display:flex; flex-direction:column; align-items:center; gap:12px; width:100px; }
+        .servicio-icono { width:75px; height:75px; background-color:var(--color-candle); border:1px solid rgba(134,136,89,0.2); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--color-bow); box-shadow:0 6px 20px rgba(0,0,0,0.06); transition:all 0.3s ease; }
+        .servicio-item:hover .servicio-icono { background-color:var(--color-bow); color:var(--color-text-on-dark); transform:translateY(-4px); box-shadow:0 10px 25px rgba(126,38,37,0.2); }
+        .servicio-item span { font-size:13px; font-weight:500; color:var(--color-leaf); }
 
-        .panel-bienvenida .slogan {
-            font-size: 18px;
-            color: var(--color-leaf);
-            font-style: italic;
-            margin-bottom: 35px;
-            font-family: 'Playfair Display', serif;
-        }
+        .precios-container { display:flex; flex-direction:column; gap:35px; }
+        .precios-bloque h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--color-warm-wood); margin-bottom:18px; padding-bottom:10px; border-bottom:2px solid rgba(126,38,37,0.15); }
+        .precios-tarjetas { display:flex; flex-wrap:wrap; gap:16px; }
+        .precio-tarjeta { background-color:var(--color-candle); border:1px solid rgba(134,136,89,0.2); border-radius:18px; padding:20px 24px; min-width:180px; flex:1; box-shadow:0 4px 15px rgba(0,0,0,0.04); transition:all 0.3s ease; }
+        .precio-tarjeta:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,0.08); }
+        .precio-tarjeta .tipo { font-size:14px; font-weight:500; color:var(--color-leaf); margin-bottom:8px; }
+        .precio-tarjeta .valor { font-family:'Playfair Display',serif; font-size:26px; color:var(--color-bow); font-weight:600; }
+        .precio-tarjeta .nota { font-size:12px; color:var(--color-leaf); margin-top:4px; opacity:0.8; }
+        .precio-tarjeta.destacado { background-color:var(--color-bow); border-color:var(--color-bow); }
+        .precio-tarjeta.destacado .tipo, .precio-tarjeta.destacado .valor, .precio-tarjeta.destacado .nota { color:var(--color-text-on-dark); }
 
-        .hotel-imagen-wrapper {
-            width: 100%;
-            max-width: 100%;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.10);
-            border: 1px solid rgba(134, 136, 89, 0.15);
-        }
+        .calculador { background-color:var(--color-candle); border-radius:20px; padding:28px; border:1px solid rgba(134,136,89,0.2); box-shadow:0 4px 20px rgba(0,0,0,0.04); }
+        .calculador h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--color-warm-wood); margin-bottom:20px; }
+        .calc-fila { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+        .calc-fila .calc-campo { flex:1; min-width:180px; }
+        .calc-resultado { background-color:var(--color-juniper); border-radius:14px; padding:20px 24px; margin-top:20px; display:flex; justify-content:space-between; align-items:center; }
+        .calc-resultado span { color:var(--color-text-on-dark); font-size:15px; font-weight:500; }
+        .calc-resultado .total-valor { font-family:'Playfair Display',serif; font-size:28px; color:var(--color-candle); font-weight:600; }
+        .btn-registrar-calculo { width:100%; margin-top:20px; padding:18px; background-color:var(--color-leaf); color:var(--color-text-on-dark); border:none; border-radius:14px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease; box-shadow:0 5px 15px rgba(134,136,89,0.25); font-family:'Poppins',sans-serif; }
+        .btn-registrar-calculo:hover { background-color:#71734B; transform:translateY(-2px); }
 
-        .hotel-imagen-wrapper img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
+        .toast-confirmacion { position:fixed; bottom:30px; right:30px; background-color:var(--color-juniper); color:var(--color-text-on-dark); padding:16px 24px; border-radius:14px; font-size:15px; font-weight:500; box-shadow:0 8px 30px rgba(0,0,0,0.15); z-index:999; opacity:0; transform:translateY(20px); transition:all 0.4s ease; font-family:'Poppins',sans-serif; }
+        .toast-confirmacion.visible { opacity:1; transform:translateY(0); }
 
-        /* Sección Servicios */
-        .servicios-seccion {
-            width: 100%;
-            max-width: 100%;
-            margin-top: 50px;
-            text-align: center;
-        }
+        .resumen-registro { background-color:var(--color-candle); border:1px solid rgba(134,136,89,0.2); border-radius:18px; padding:20px 24px; margin-bottom:25px; display:none; }
+        .resumen-registro.visible { display:block; }
+        .resumen-registro h4 { font-family:'Playfair Display',serif; color:var(--color-warm-wood); margin-bottom:12px; font-size:16px; }
+        .resumen-fila { display:flex; justify-content:space-between; font-size:14px; color:var(--color-leaf); padding:4px 0; border-bottom:1px solid rgba(134,136,89,0.1); }
+        .resumen-fila:last-child { border-bottom:none; font-weight:600; color:var(--color-bow); font-size:15px; margin-top:6px; }
 
-        .servicios-titulo {
-            font-family: 'Playfair Display', serif;
-            font-size: 26px;
-            color: var(--color-warm-wood);
-            margin-bottom: 35px;
-        }
+        .form-seccion-titulo { font-family:'Playfair Display',serif; font-size:15px; color:var(--color-warm-wood); margin-top:25px; margin-bottom:5px; padding-bottom:6px; border-bottom:1px solid rgba(126,38,37,0.15); }
+        .form-fila { display:flex; gap:16px; flex-wrap:wrap; }
+        .form-campo { flex:1; min-width:180px; }
+        .form-campo label { margin-top:12px; }
+        .btn-agregar-acomp { width:auto; margin-top:12px; padding:10px 20px; background-color:transparent; color:var(--color-leaf); border:1.5px dashed var(--color-leaf); border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; box-shadow:none; transition:all 0.3s ease; font-family:'Poppins',sans-serif; }
+        .btn-agregar-acomp:hover { background-color:rgba(134,136,89,0.1); transform:none; }
+        .acomp-card { background-color:#FAF8F2; border:1px solid rgba(134,136,89,0.2); border-radius:14px; padding:16px; margin-top:12px; position:relative; }
+        .acomp-card .btn-quitar { position:absolute; top:10px; right:10px; width:auto; margin:0; padding:4px 10px; background-color:var(--color-bow); border-radius:8px; font-size:12px; box-shadow:none; cursor:pointer; }
 
-        .servicios-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-        }
+        .habitaciones-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:25px; }
+        .habitaciones-filtros { display:flex; gap:10px; flex-wrap:wrap; }
+        .filtro-btn { width:auto; margin:0; padding:8px 18px; background-color:var(--color-candle); color:var(--color-leaf); border:1px solid rgba(134,136,89,0.3); border-radius:20px; font-size:13px; font-weight:500; cursor:pointer; box-shadow:none; transition:all 0.3s ease; font-family:'Poppins',sans-serif; }
+        .filtro-btn.activo, .filtro-btn:hover { background-color:var(--color-bow); color:var(--color-text-on-dark); border-color:var(--color-bow); }
+        .habitaciones-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:18px; }
+        .hab-card { background-color:var(--color-candle); border-radius:18px; padding:22px 20px; border:1px solid rgba(134,136,89,0.15); box-shadow:0 4px 15px rgba(0,0,0,0.04); transition:all 0.3s ease; }
+        .hab-card:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,0.08); }
+        .hab-numero { font-family:'Playfair Display',serif; font-size:28px; color:var(--color-warm-wood); font-weight:600; }
+        .hab-tipo { font-size:13px; color:var(--color-leaf); margin:4px 0 8px; }
+        .hab-precio { font-size:14px; font-weight:600; color:var(--color-bow); margin-bottom:12px; }
+        .hab-estado { font-size:12px; font-weight:500; padding:5px 12px; border-radius:20px; display:inline-block; }
+        .hab-estado.disponible { background-color:rgba(134,136,89,0.15); color:#4a5e1a; }
+        .hab-estado.ocupada { background-color:rgba(126,38,37,0.12); color:var(--color-bow); }
+        .hab-estado.mantenimiento { background-color:rgba(255,193,7,0.15); color:#856404; }
 
-        .servicio-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            width: 100px;
-        }
+        .cuenta-lista { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+        .cuenta-item { display:flex; justify-content:space-between; font-size:14px; color:var(--color-leaf); padding:8px 0; border-bottom:1px solid rgba(134,136,89,0.1); }
+        .cuenta-total-box { background-color:var(--color-candle); border-radius:14px; padding:16px 20px; margin-top:15px; border:1px solid rgba(134,136,89,0.2); }
+        .cuenta-fila { display:flex; justify-content:space-between; font-size:14px; color:var(--color-leaf); padding:6px 0; }
+        .cuenta-fila.total { font-family:'Playfair Display',serif; font-size:20px; color:var(--color-bow); font-weight:600; border-top:2px solid rgba(126,38,37,0.2); margin-top:8px; padding-top:12px; }
 
-        .servicio-icono {
-            width: 75px;
-            height: 75px;
-            background-color: var(--color-candle);
-            border: 1px solid rgba(134, 136, 89, 0.2);
-            border-radius: 20px;
+
+
+        /* ===== BURBUJA WHATSAPP ===== */
+        .whatsapp-bubble {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 28px;
-            color: var(--color-bow);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            color: white;
+            box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+            cursor: pointer;
+            z-index: 998;
             transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .whatsapp-bubble:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37,211,102,0.5);
         }
 
-        .servicio-item:hover .servicio-icono {
-            background-color: var(--color-bow);
-            color: var(--color-text-on-dark);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(126, 38, 37, 0.2);
-        }
-
-        .servicio-item span {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--color-leaf);
-        }
-
-        /* ===== SECCIÓN PRECIOS ===== */
-        .precios-container {
-            display: flex;
-            flex-direction: column;
-            gap: 35px;
-        }
-
-        .precios-bloque h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            color: var(--color-warm-wood);
-            margin-bottom: 18px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid rgba(126, 38, 37, 0.15);
-        }
-
-        .precios-tarjetas {
+        /* ===== SECCIÓN RESERVAR ===== */
+        .reservar-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 30px;
+            align-items: flex-start;
         }
 
-        .precio-tarjeta {
-            background-color: var(--color-candle);
-            border: 1px solid rgba(134, 136, 89, 0.2);
-            border-radius: 18px;
-            padding: 20px 24px;
-            min-width: 180px;
+        .reservar-info {
             flex: 1;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-            transition: all 0.3s ease;
+            min-width: 280px;
         }
 
-        .precio-tarjeta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        .reservar-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--color-warm-wood);
+            margin-bottom: 15px;
         }
 
-        .precio-tarjeta .tipo {
+        .reservar-info p {
+            font-size: 14px;
+            color: var(--color-leaf);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .contacto-opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contacto-opcion {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background-color: var(--color-candle);
+            border: 1px solid rgba(134,136,89,0.2);
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: var(--color-warm-wood);
             font-size: 14px;
             font-weight: 500;
-            color: var(--color-leaf);
-            margin-bottom: 8px;
+            transition: all 0.3s ease;
         }
 
-        .precio-tarjeta .valor {
-            font-family: 'Playfair Display', serif;
-            font-size: 26px;
-            color: var(--color-bow);
-            font-weight: 600;
+        .contacto-opcion:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         }
 
-        .precio-tarjeta .nota {
-            font-size: 12px;
-            color: var(--color-leaf);
-            margin-top: 4px;
-            opacity: 0.8;
+        .contacto-opcion i {
+            font-size: 22px;
+            width: 35px;
+            text-align: center;
         }
 
-        .precio-tarjeta.destacado {
-            background-color: var(--color-bow);
-            border-color: var(--color-bow);
-        }
-
-        .precio-tarjeta.destacado .tipo,
-        .precio-tarjeta.destacado .valor,
-        .precio-tarjeta.destacado .nota {
-            color: var(--color-text-on-dark);
-        }
-
-        /* Calculador */
-        .calculador {
-            background-color: var(--color-candle);
-            border-radius: 20px;
-            padding: 28px;
-            border: 1px solid rgba(134, 136, 89, 0.2);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-        }
-
-        .calculador h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            color: var(--color-warm-wood);
-            margin-bottom: 20px;
-        }
-
-        .calc-fila {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .calc-fila .calc-campo {
+        /* Chat formulario */
+        .chat-box {
             flex: 1;
-            min-width: 180px;
+            min-width: 300px;
+            background-color: var(--color-candle);
+            border-radius: 24px;
+            border: 1px solid rgba(134,136,89,0.2);
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
         }
 
-        .calc-resultado {
+        .chat-header {
             background-color: var(--color-juniper);
-            border-radius: 14px;
-            padding: 20px 24px;
-            margin-top: 20px;
+            padding: 18px 24px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
-        .calc-resultado span {
-            color: var(--color-text-on-dark);
-            font-size: 15px;
-            font-weight: 500;
+        .chat-header .chat-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-bow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
         }
 
-        .calc-resultado .total-valor {
+        .chat-header h4 {
             font-family: 'Playfair Display', serif;
-            font-size: 28px;
             color: var(--color-candle);
-            font-weight: 600;
+            font-size: 15px;
         }
 
-        .btn-registrar-calculo {
+        .chat-header p {
+            color: var(--color-leaf);
+            font-size: 12px;
+        }
+
+        .chat-mensajes {
+            padding: 20px;
+            min-height: 120px;
+        }
+
+        .chat-burbuja {
+            background-color: var(--color-juniper);
+            color: var(--color-candle);
+            border-radius: 18px 18px 18px 4px;
+            padding: 12px 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            display: inline-block;
+            max-width: 85%;
+        }
+
+        .chat-form {
+            padding: 16px 20px 20px;
+            border-top: 1px solid rgba(134,136,89,0.15);
+        }
+
+        .chat-form input, .chat-form textarea {
+            margin-bottom: 10px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .chat-form textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .btn-enviar-chat {
             width: 100%;
-            margin-top: 20px;
-            padding: 18px;
-            background-color: var(--color-leaf);
+            margin-top: 8px;
+            padding: 14px;
+            background-color: var(--color-bow);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enviar-chat:hover { background-color: #6A201F; }
+
+        /* ===== LOGIN ===== */
+        .login-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: var(--color-juniper);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            background-color: var(--color-candle);
+            border-radius: 24px;
+            padding: 45px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-box .login-icono {
+            font-size: 48px;
+            color: var(--color-bow);
+            margin-bottom: 15px;
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--color-warm-wood);
+            margin-bottom: 6px;
+        }
+
+        .login-box p {
+            font-size: 13px;
+            color: var(--color-leaf);
+            margin-bottom: 30px;
+        }
+
+        .login-box label {
+            text-align: left;
+            margin-top: 16px;
+            margin-bottom: 6px;
+        }
+
+        .login-error {
+            background-color: rgba(126,38,37,0.1);
+            color: var(--color-bow);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .btn-login {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background-color: var(--color-bow);
             color: var(--color-text-on-dark);
             border: none;
             border-radius: 14px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
+            font-family: 'Poppins', sans-serif;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(134, 136, 89, 0.25);
-            font-family: 'Poppins', sans-serif;
         }
 
-        .btn-registrar-calculo:hover {
-            background-color: #71734B;
-            transform: translateY(-2px);
-        }
+        .btn-login:hover { background-color: #6A201F; }
 
-        /* Toast de confirmación */
-        .toast-confirmacion {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background-color: var(--color-juniper);
-            color: var(--color-text-on-dark);
-            padding: 16px 24px;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 500;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-            z-index: 999;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.4s ease;
-            font-family: 'Poppins', sans-serif;
-        }
+        /* Menú restringido oculto para visitantes */
+        .menu-restringido { display: none; }
+        .menu-restringido.visible { display: flex; flex-direction: column; gap: 10px; }
 
-        .toast-confirmacion.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Resumen en consumos */
-        .resumen-registro {
-            background-color: var(--color-candle);
-            border: 1px solid rgba(134, 136, 89, 0.2);
-            border-radius: 18px;
-            padding: 20px 24px;
-            margin-bottom: 25px;
-            display: none;
-        }
-
-        .resumen-registro.visible {
-            display: block;
-        }
-
-        .resumen-registro h4 {
-            font-family: 'Playfair Display', serif;
-            color: var(--color-warm-wood);
-            margin-bottom: 12px;
-            font-size: 16px;
-        }
-
-        .resumen-fila {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-            color: var(--color-leaf);
-            padding: 4px 0;
-            border-bottom: 1px solid rgba(134,136,89,0.1);
-        }
-
-        .resumen-fila:last-child {
-            border-bottom: none;
-            font-weight: 600;
-            color: var(--color-bow);
-            font-size: 15px;
-            margin-top: 6px;
-        }
-
-        /* Ocultar/mostrar secciones según navegación */
-        .seccion-vista {
-            display: none;
-        }
-        .seccion-vista.activa {
-            display: block;
-        }
-
-        /* El grid solo se usa dentro de las secciones de módulos individuales */
-        .modulo-individual {
-            max-width: 480px;
-        }
+        .seccion-vista { display:none; }
+        .seccion-vista.activa { display:block; }
+        .modulo-individual { max-width:480px; }
     </style>
 </head>
 <body>
+        <!-- SECCIÓN RESERVAR -->
+        <div id="seccion-reservar" class="seccion-vista">
+            <div style="max-width:900px; margin:0 auto;">
 
-    <div class="dashboard-container">
-        
-        <aside class="sidebar">
-            <div class="brand">
-                <i class="fa-solid fa-hotel"></i>
-                <h2>Hotel Brisa Colombia</h2>
+                <!-- Título -->
+                <div style="text-align:center; margin-bottom:40px;">
+                    <h2 style="font-family:'Playfair Display',serif; font-size:30px; color:var(--color-warm-wood); margin-bottom:10px;">
+                        <i class="fa-solid fa-calendar-check" style="color:var(--color-bow);margin-right:12px;"></i>Hacer una Reserva
+                    </h2>
+                    <p style="font-size:15px; color:var(--color-leaf);">¿Quieres hospedarte en Hotel Brisa Colombia? Contáctanos y con gusto te atendemos.</p>
+                </div>
+
+                <!-- Opciones de contacto en fila -->
+                <div style="display:flex; flex-wrap:wrap; gap:16px; margin-bottom:35px; justify-content:center;">
+                    <a href="https://wa.me/573124567890?text=Hola,%20quiero%20hacer%20una%20reserva%20en%20Hotel%20Brisa%20Colombia" target="_blank" class="contacto-opcion" style="flex:1; min-width:200px; max-width:280px;">
+                        <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
+                        <div><div style="font-weight:600;">WhatsApp</div><div style="font-size:12px;color:var(--color-leaf);">+57 312 456 7890</div></div>
+                    </a>
+                    <a href="mailto:contacto@hotelbrisa.com.co?subject=Solicitud%20de%20Reserva" class="contacto-opcion" style="flex:1; min-width:200px; max-width:280px;">
+                        <i class="fa-solid fa-envelope" style="color:var(--color-bow);"></i>
+                        <div><div style="font-weight:600;">Correo</div><div style="font-size:12px;color:var(--color-leaf);">contacto@hotelbrisa.com.co</div></div>
+                    </a>
+                    <a href="tel:+576043128890" class="contacto-opcion" style="flex:1; min-width:200px; max-width:280px;">
+                        <i class="fa-solid fa-phone" style="color:var(--color-bow);"></i>
+                        <div><div style="font-weight:600;">Teléfono</div><div style="font-size:12px;color:var(--color-leaf);">+57 604 312 8890</div></div>
+                    </a>
+                </div>
+
+                <!-- Chat centrado -->
+                <div class="chat-box" style="max-width:600px; margin:0 auto;">
+                    <div class="chat-header">
+                        <div class="chat-avatar"><i class="fa-solid fa-hotel"></i></div>
+                        <div>
+                            <h4>Hotel Brisa Colombia</h4>
+                            <p>🟢 En línea · Te respondemos pronto</p>
+                        </div>
+                    </div>
+                    <div class="chat-mensajes">
+                        <div class="chat-burbuja">
+                            ¡Hola! 👋 Bienvenido a Hotel Brisa Colombia.<br>
+                            Cuéntanos tu nombre, las fechas que deseas y el tipo de habitación. ¡Con gusto te ayudamos!
+                        </div>
+                    </div>
+                    <div class="chat-form">
+                        <form id="form-reservar" onsubmit="enviarReserva(event)">
+                            <input type="text" id="res-nombre" placeholder="Tu nombre completo" required>
+                            <input type="text" id="res-telefono" placeholder="Tu teléfono o WhatsApp" required>
+                            <textarea id="res-mensaje" placeholder="Ej: Quiero reservar para 2 personas del 15 al 20 de junio..." required></textarea>
+                            <button type="submit" class="btn-enviar-chat">
+                                <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>Enviar por WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
             </div>
-            <nav class="menu">
-                <a href="#" class="active" data-seccion="panel"><i class="fa-solid fa-chart-pie"></i> Panel Principal</a>
+        </div>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="login-overlay">
+    <div class="login-box">
+        <div class="login-icono"><i class="fa-solid fa-hotel"></i></div>
+        <h2>Hotel Brisa Colombia</h2>
+        <p>Ingresa tus credenciales para acceder al sistema</p>
+        <form id="form-login">
+            <label for="login-usuario">Usuario</label>
+            <input type="text" id="login-usuario" placeholder="Ej: recepcionista" autocomplete="off">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" placeholder="••••••••">
+            <div class="login-error" id="login-error">
+                <i class="fa-solid fa-circle-xmark" style="margin-right:6px;"></i>Usuario o contraseña incorrectos.
+            </div>
+            <button type="submit" class="btn-login">
+                <i class="fa-solid fa-right-to-bracket" style="margin-right:8px;"></i>Entrar
+            </button>
+        </form>
+        <p style="margin-top:20px; font-size:12px; color:var(--color-leaf);">¿Solo quieres ver el hotel? <a href="#" onclick="entrarComoVisitante()" style="color:var(--color-bow); font-weight:600;">Ver como visitante</a></p>
+    </div>
+</div>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-hotel"></i>
+            <h2>Hotel Brisa Colombia</h2>
+        </div>
+        <nav class="menu">
+            <a href="#" class="active" data-seccion="panel"><i class="fa-solid fa-chart-pie"></i> Panel Principal</a>
+            <a href="#" data-seccion="reservar" style="background-color:var(--color-bow);color:var(--color-text-on-dark);box-shadow:0 4px 15px rgba(126,38,37,0.3);"><i class="fa-solid fa-calendar-check"></i> Reservar</a>
+            <!-- Menú restringido - solo visible para recepcionista -->
+            <div class="menu-restringido" id="menu-restringido">
                 <a href="#" data-seccion="precios"><i class="fa-solid fa-tags"></i> Precios</a>
+                <a href="#" data-seccion="habitaciones"><i class="fa-solid fa-bed"></i> Habitaciones</a>
                 <a href="#" data-seccion="checkin"><i class="fa-solid fa-user-plus"></i> Registrar Ingreso</a>
                 <a href="#" data-seccion="parqueadero"><i class="fa-solid fa-square-parking"></i> Parqueadero</a>
                 <a href="#" data-seccion="consumo"><i class="fa-solid fa-concierge-bell"></i> Cargar Consumo</a>
                 <a href="#" data-seccion="checkout"><i class="fa-solid fa-receipt"></i> Salida</a>
-            </nav>
-            <div class="sidebar-footer">
-                <p>© 2026 Hotel Management</p>
+                <a href="#" data-seccion="reporte"><i class="fa-solid fa-chart-bar"></i> Reporte Ocupación</a>
+                <a href="#" onclick="cerrarSesion()" style="margin-top:10px; border-top:1px solid rgba(134,136,89,0.2); padding-top:16px;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                </a>
             </div>
-        </aside>
+        </nav>
+        <div class="sidebar-footer"><p>© 2026 Hotel Management</p></div>
+    </aside>
 
-        <main class="main-content">
-            <header class="top-header">
-                <div>
-                    <h1>Sistema de Gestión Hotelera</h1>
-                    <p>Reservas, Ingresos, Consumos y Salidas</p>
+    <main class="main-content">
+        <header class="top-header">
+            <div>
+                <h1>Sistema de Gestión Hotelera</h1>
+                <p>Reservas, Ingresos, Consumos y Salidas</p>
+            </div>
+            <div class="user-profile">
+                <div class="profile-info">
+                    <span class="user-name">Recepcionista</span>
+                    <span class="user-role">Turno Mañana</span>
                 </div>
-                <div class="user-profile">
-                    <div class="profile-info">
-                        <span class="user-name">Recepcionista</span>
-                        <span class="user-role">Turno Mañana</span>
-                    </div>
-                    <div class="profile-avatar">🏨</div>
-                </div>
-            </header>
+                <div class="profile-avatar">🏨</div>
+            </div>
+        </header>
 
-            <!-- PANEL PRINCIPAL -->
-            <div id="seccion-panel" class="seccion-vista activa">
-                <div class="panel-bienvenida">
-                    <h2>Bienvenido al Hotel Brisa Colombia</h2>
-                    <p class="slogan">Descansa, respira y disfruta.</p>
-                    <div class="hotel-imagen-wrapper">
-                        <img src="imagenes/hotel_brisa_colombia.jpg" alt="Fachada Hotel Brisa Colombia">
-                    </div>
-                </div>
-
-                <!-- SECCIÓN SERVICIOS -->
-                <div class="servicios-seccion">
-                    <h3 class="servicios-titulo">Servicios que otorgamos</h3>
-                    <div class="servicios-grid">
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-utensils"></i></div>
-                            <span>Restaurante</span>
-                        </div>
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-martini-glass-citrus"></i></div>
-                            <span>Bar & Bebidas</span>
-                        </div>
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-person-swimming"></i></div>
-                            <span>Piscina</span>
-                        </div>
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-spa"></i></div>
-                            <span>Spa</span>
-                        </div>
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-dumbbell"></i></div>
-                            <span>Gimnasio</span>
-                        </div>
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-square-parking"></i></div>
-                            <span>Parqueadero</span>
-                        </div>
-                        <div class="servicio-item">
-                            <div class="servicio-icono"><i class="fa-solid fa-wifi"></i></div>
-                            <span>WiFi Gratis</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CARRUSEL -->
-                <div class="carrusel-seccion">
-                    <h3 class="carrusel-titulo">Conoce Nuestras Instalaciones</h3>
-                    <div class="carrusel-container">
-                        <div class="carrusel-slides">
-                            <div class="slide-item activa">
-                                <img src="imagenes/habitacion_1_hotel.jpg" alt="Habitación Estándar">
-                                <div class="slide-caption">Habitaciones Confortables</div>
-                            </div>
-                            <div class="slide-item">
-                                <img src="imagenes/habitacion_2_hotel.jpg" alt="Habitación Confort">
-                                <div class="slide-caption">Espacios Modernos</div>
-                            </div>
-                            <div class="slide-item">
-                                <img src="imagenes/habitacion_parejas_hotel.jpg" alt="Habitación Parejas">
-                                <div class="slide-caption">Suites Románticas</div>
-                            </div>
-                            <div class="slide-item">
-                                <img src="imagenes/habitaciones_vip_hotel.jpg" alt="Habitación VIP">
-                                <div class="slide-caption">Experiencia VIP Exclusiva</div>
-                            </div>
-                            <div class="slide-item">
-                                <img src="imagenes/gimnasio_hotel.jpg" alt="Gimnasio del Hotel">
-                                <div class="slide-caption">Gimnasio Equipado</div>
-                            </div>
-                            <div class="slide-item">
-                                <img src="imagenes/spa_hotel.jpg" alt="Spa del Hotel">
-                                <div class="slide-caption">Zona de Relajación y Spa</div>
-                            </div>
-                            <div class="slide-item">
-                                <img src="imagenes/pisina_hotel.jpg" alt="Piscina del Hotel">
-                                <div class="slide-caption">Piscina y Solárium</div>
-                            </div>
-                        </div>
-                        <button class="carrusel-control prev" id="btn-carrusel-prev"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button class="carrusel-control next" id="btn-carrusel-next"><i class="fa-solid fa-chevron-right"></i></button>
-                    </div>
+        <!-- PANEL PRINCIPAL -->
+        <div id="seccion-panel" class="seccion-vista activa">
+            <div class="panel-bienvenida">
+                <h2>Bienvenido al Hotel Brisa Colombia</h2>
+                <p class="slogan">Descansa, respira y disfruta.</p>
+                <div class="hotel-imagen-wrapper">
+                    <img src="imagenes/hotel_brisa_colombia.jpg" alt="Fachada Hotel Brisa Colombia">
                 </div>
             </div>
-
-            <!-- SECCIÓN PRECIOS -->
-            <div id="seccion-precios" class="seccion-vista">
-                <div class="precios-container">
-
-                    <!-- Habitaciones -->
-                    <div class="precios-bloque">
-                        <h3><i class="fa-solid fa-bed" style="margin-right:10px;color:var(--color-bow)"></i>Habitaciones</h3>
-                        <div class="precios-tarjetas">
-                            <div class="precio-tarjeta">
-                                <div class="tipo">Normal · 1 Persona</div>
-                                <div class="valor">$85.000</div>
-                                <div class="nota">por reserva</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo">Normal · 2 Personas</div>
-                                <div class="valor">$170.000</div>
-                                <div class="nota">por reserva</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo">Normal · Pareja</div>
-                                <div class="valor">$230.000</div>
-                                <div class="nota">por reserva</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo">VIP · 1 Persona</div>
-                                <div class="valor">$200.000</div>
-                                <div class="nota">por reserva</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo">VIP · 2 Personas</div>
-                                <div class="valor">$340.000</div>
-                                <div class="nota">por reserva</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Estadía -->
-                    <div class="precios-bloque">
-                        <h3><i class="fa-solid fa-clock" style="margin-right:10px;color:var(--color-bow)"></i>Tiempo de Estadía</h3>
-                        <div class="precios-tarjetas">
-                            <div class="precio-tarjeta">
-                                <div class="tipo">Día Completo</div>
-                                <div class="valor">$50.000</div>
-                                <div class="nota">por día</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo">Medio Día</div>
-                                <div class="valor">$25.000</div>
-                                <div class="nota">por medio día</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Servicios adicionales -->
-                    <div class="precios-bloque">
-                        <h3><i class="fa-solid fa-star" style="margin-right:10px;color:var(--color-bow)"></i>Servicios Adicionales</h3>
-                        <div class="precios-tarjetas">
-                            <div class="precio-tarjeta">
-                                <div class="tipo"><i class="fa-solid fa-person-swimming"></i> Piscina</div>
-                                <div class="valor">$20.000</div>
-                                <div class="nota">por persona</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo"><i class="fa-solid fa-dumbbell"></i> Gimnasio</div>
-                                <div class="valor">$25.000</div>
-                                <div class="nota">por persona</div>
-                            </div>
-                            <div class="precio-tarjeta">
-                                <div class="tipo"><i class="fa-solid fa-spa"></i> Spa</div>
-                                <div class="valor">$40.000</div>
-                                <div class="nota">por persona</div>
-                            </div>
-                            <div class="precio-tarjeta destacado">
-                                <div class="tipo">⭐ Cupo Todo Incluido</div>
-                                <div class="valor">$70.000</div>
-                                <div class="nota">por persona · piscina + gym + spa</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Calculador -->
-                    <div class="calculador">
-                        <h3><i class="fa-solid fa-calculator" style="margin-right:10px;color:var(--color-bow)"></i>Calculador de Estadía</h3>
-                        <div class="calc-fila">
-                            <div class="calc-campo">
-                                <label for="calc-habitacion">Tipo de Habitación</label>
-                                <select id="calc-habitacion">
-                                    <option value="85000">Normal · 1 Persona — $85.000</option>
-                                    <option value="170000">Normal · 2 Personas — $170.000</option>
-                                    <option value="230000">Normal · Pareja — $230.000</option>
-                                    <option value="200000">VIP · 1 Persona — $200.000</option>
-                                    <option value="340000">VIP · 2 Personas — $340.000</option>
-                                </select>
-                            </div>
-                            <div class="calc-campo">
-                                <label for="calc-estadia">Tipo de Estadía</label>
-                                <select id="calc-estadia">
-                                    <option value="50000">Día Completo — $50.000</option>
-                                    <option value="25000">Medio Día — $25.000</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="calc-fila">
-                            <div class="calc-campo">
-                                <label for="calc-dias">Número de Días / Medios días</label>
-                                <input type="number" id="calc-dias" value="1" min="1" placeholder="Ej: 2">
-                            </div>
-                            <div class="calc-campo">
-                                <label for="calc-cupo">¿Incluir Cupo Todo Incluido?</label>
-                                <select id="calc-cupo">
-                                    <option value="0">No</option>
-                                    <option value="70000">Sí · 1 persona — $70.000</option>
-                                    <option value="140000">Sí · 2 personas — $140.000</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="calc-resultado">
-                            <span>Total Estimado:</span>
-                            <span class="total-valor" id="calc-total">$85.000</span>
-                        </div>
-                        <button type="button" class="btn-registrar-calculo" onclick="registrarCalculo()">
-                            <i class="fa-solid fa-check"></i> Registrar y Continuar a Consumos
-                        </button>
-                    </div>
-
+            <div class="servicios-seccion">
+                <h3 class="servicios-titulo">Servicios que otorgamos</h3>
+                <div class="servicios-grid">
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-utensils"></i></div><span>Restaurante</span></div>
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-martini-glass-citrus"></i></div><span>Bar & Bebidas</span></div>
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-person-swimming"></i></div><span>Piscina</span></div>
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-spa"></i></div><span>Spa</span></div>
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-dumbbell"></i></div><span>Gimnasio</span></div>
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-square-parking"></i></div><span>Parqueadero</span></div>
+                    <div class="servicio-item"><div class="servicio-icono"><i class="fa-solid fa-wifi"></i></div><span>WiFi Gratis</span></div>
                 </div>
             </div>
-
-            <!-- MÓDULO REGISTRAR INGRESO -->
-            <div id="seccion-checkin" class="seccion-vista">
-                <section class="modulo modulo-individual">
-                    <div class="modulo-header">
-                        <i class="fa-solid fa-user-plus icon-ingreso"></i>
-                        <h2>Registrar Ingreso</h2>
+            <div class="carrusel-seccion">
+                <h3 class="carrusel-titulo">Conoce Nuestras Instalaciones</h3>
+                <div class="carrusel-container">
+                    <div class="carrusel-slides">
+                        <div class="slide-item activa"><img src="imagenes/habitacion_1_hotel.jpg" alt="Habitación Estándar"><div class="slide-caption">Habitaciones Confortables</div></div>
+                        <div class="slide-item"><img src="imagenes/habitacion_2_hotel.jpg" alt="Habitación Confort"><div class="slide-caption">Espacios Modernos</div></div>
+                        <div class="slide-item"><img src="imagenes/habitacion_parejas_hotel.jpg" alt="Habitación Parejas"><div class="slide-caption">Suites Románticas</div></div>
+                        <div class="slide-item"><img src="imagenes/habitaciones_vip_hotel.jpg" alt="Habitación VIP"><div class="slide-caption">Experiencia VIP Exclusiva</div></div>
+                        <div class="slide-item"><img src="imagenes/gimnasio_hotel.jpg" alt="Gimnasio"><div class="slide-caption">Gimnasio Equipado</div></div>
+                        <div class="slide-item"><img src="imagenes/spa_hotel.jpg" alt="Spa"><div class="slide-caption">Zona de Relajación y Spa</div></div>
+                        <div class="slide-item"><img src="imagenes/pisina_hotel.jpg" alt="Piscina"><div class="slide-caption">Piscina y Solárium</div></div>
                     </div>
-                    <form id="form-checkin">
-                        <label for="nombre">Nombre del Huésped</label>
-                        <input type="text" id="nombre" required placeholder="Nombre completo">
-
-                        <label for="habitacion">Número de Habitación</label>
-                        <input type="number" id="habitacion" required placeholder="Ej: 101">
-
-                        <label for="fecha-ingreso">Fecha de Ingreso</label>
-                        <input type="date" id="fecha-ingreso" required>
-
-                        <button type="submit" class="btn-ingreso">Confirmar Ingreso</button>
-                    </form>
-                </section>
+                    <button class="carrusel-control prev" id="btn-carrusel-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carrusel-control next" id="btn-carrusel-next"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
             </div>
+        
+            <!-- FOOTER PANEL PRINCIPAL -->
+            <div style="margin-top:60px; margin-left:-50px; margin-right:-50px; margin-bottom:-50px; background-color:var(--color-juniper); padding:40px 90px 80px; color:var(--color-text-on-dark);">
+                <div style="display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between;">
 
-            <!-- MÓDULO PARQUEADERO (pendiente) -->
-            <div id="seccion-parqueadero" class="seccion-vista">
-                <section class="modulo modulo-individual">
+                    <!-- Info hotel -->
+                    <div style="flex:1; min-width:200px;">
+                        <h3 style="font-family:'Playfair Display',serif; font-size:20px; color:var(--color-candle); margin-bottom:15px;">
+                            <i class="fa-solid fa-hotel" style="color:var(--color-bow); margin-right:10px;"></i>Hotel Brisa Colombia
+                        </h3>
+                        <p style="font-size:13px; color:var(--color-leaf); line-height:1.8;">
+                            Tu lugar de descanso en el corazón de Colombia.<br>
+                            Descansa, respira y disfruta.
+                        </p>
+                    </div>
+
+                    <!-- Contacto -->
+                    <div style="flex:1; min-width:200px;">
+                        <h4 style="font-size:15px; color:var(--color-candle); margin-bottom:15px; font-weight:600;">Contacto</h4>
+                        <p style="font-size:13px; color:var(--color-leaf); line-height:2;">
+                            <i class="fa-solid fa-location-dot" style="margin-right:8px;color:var(--color-bow);"></i>Calle 10 # 43E-25, El Poblado, Medellín<br>
+                            <i class="fa-solid fa-phone" style="margin-right:8px;color:var(--color-bow);"></i>+57 604 312 8890<br>
+                            <i class="fa-solid fa-envelope" style="margin-right:8px;color:var(--color-bow);"></i>contacto@hotelbrisa.com.co
+                        </p>
+                    </div>
+
+                    <!-- Redes sociales -->
+                    <div style="flex:1; min-width:200px;">
+                        <h4 style="font-size:15px; color:var(--color-candle); margin-bottom:15px; font-weight:600;">Síguenos</h4>
+                        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                            <a href="#" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--color-leaf); font-size:13px; transition:color 0.3s;" onmouseover="this.style.color='#F1ECDB'" onmouseout="this.style.color='#868859'">
+                                <i class="fa-brands fa-instagram" style="font-size:20px; color:var(--color-bow);"></i> @hotelbrisa_col
+                            </a>
+                            <a href="#" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--color-leaf); font-size:13px; transition:color 0.3s;" onmouseover="this.style.color='#F1ECDB'" onmouseout="this.style.color='#868859'">
+                                <i class="fa-brands fa-facebook" style="font-size:20px; color:var(--color-bow);"></i> Hotel Brisa Colombia
+                            </a>
+                            <a href="#" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--color-leaf); font-size:13px; transition:color 0.3s;" onmouseover="this.style.color='#F1ECDB'" onmouseout="this.style.color='#868859'">
+                                <i class="fa-brands fa-whatsapp" style="font-size:20px; color:var(--color-bow);"></i> +57 312 456 7890
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Línea inferior -->
+                <div style="border-top:1px solid rgba(134,136,89,0.2); margin-top:30px; padding-top:20px; text-align:center;">
+                    <p style="font-size:12px; color:var(--color-leaf);">© 2026 Hotel Brisa Colombia · Todos los derechos reservados · Medellín, Colombia</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRECIOS -->
+        <div id="seccion-precios" class="seccion-vista">
+            <div class="precios-container">
+                <div class="precios-bloque">
+                    <h3><i class="fa-solid fa-bed" style="margin-right:10px;color:var(--color-bow)"></i>Habitaciones</h3>
+                    <div class="precios-tarjetas">
+                        <div class="precio-tarjeta"><div class="tipo">Normal · 1 Persona</div><div class="valor">$85.000</div><div class="nota">por reserva</div></div>
+                        <div class="precio-tarjeta"><div class="tipo">Normal · 2 Personas</div><div class="valor">$170.000</div><div class="nota">por reserva</div></div>
+                        <div class="precio-tarjeta"><div class="tipo">Normal · Pareja</div><div class="valor">$230.000</div><div class="nota">por reserva</div></div>
+                        <div class="precio-tarjeta"><div class="tipo">VIP · 1 Persona</div><div class="valor">$200.000</div><div class="nota">por reserva</div></div>
+                        <div class="precio-tarjeta"><div class="tipo">VIP · 2 Personas</div><div class="valor">$340.000</div><div class="nota">por reserva</div></div>
+                    </div>
+                </div>
+                <div class="precios-bloque">
+                    <h3><i class="fa-solid fa-clock" style="margin-right:10px;color:var(--color-bow)"></i>Tiempo de Estadía</h3>
+                    <div class="precios-tarjetas">
+                        <div class="precio-tarjeta"><div class="tipo">Día Completo</div><div class="valor">$50.000</div><div class="nota">por día</div></div>
+                        <div class="precio-tarjeta"><div class="tipo">Medio Día</div><div class="valor">$25.000</div><div class="nota">por medio día</div></div>
+                    </div>
+                </div>
+                <div class="precios-bloque">
+                    <h3><i class="fa-solid fa-star" style="margin-right:10px;color:var(--color-bow)"></i>Servicios Adicionales</h3>
+                    <div class="precios-tarjetas">
+                        <div class="precio-tarjeta"><div class="tipo"><i class="fa-solid fa-person-swimming"></i> Piscina</div><div class="valor">$20.000</div><div class="nota">por persona</div></div>
+                        <div class="precio-tarjeta"><div class="tipo"><i class="fa-solid fa-dumbbell"></i> Gimnasio</div><div class="valor">$25.000</div><div class="nota">por persona</div></div>
+                        <div class="precio-tarjeta"><div class="tipo"><i class="fa-solid fa-spa"></i> Spa</div><div class="valor">$40.000</div><div class="nota">por persona</div></div>
+                        <div class="precio-tarjeta destacado"><div class="tipo">⭐ Cupo Todo Incluido</div><div class="valor">$70.000</div><div class="nota">por persona · piscina + gym + spa</div></div>
+                    </div>
+                </div>
+                <div class="calculador">
+                    <h3><i class="fa-solid fa-calculator" style="margin-right:10px;color:var(--color-bow)"></i>Calculador de Estadía</h3>
+                    <div class="calc-fila">
+                        <div class="calc-campo">
+                            <label for="calc-habitacion">Tipo de Habitación</label>
+                            <select id="calc-habitacion">
+                                <option value="85000">Normal · 1 Persona — $85.000</option>
+                                <option value="170000">Normal · 2 Personas — $170.000</option>
+                                <option value="230000">Normal · Pareja — $230.000</option>
+                                <option value="200000">VIP · 1 Persona — $200.000</option>
+                                <option value="340000">VIP · 2 Personas — $340.000</option>
+                            </select>
+                        </div>
+                        <div class="calc-campo">
+                            <label for="calc-estadia">Tipo de Estadía</label>
+                            <select id="calc-estadia">
+                                <option value="50000">Día Completo — $50.000</option>
+                                <option value="25000">Medio Día — $25.000</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="calc-fila">
+                        <div class="calc-campo">
+                            <label for="calc-dias">Número de Días / Medios días</label>
+                            <input type="number" id="calc-dias" value="1" min="1" placeholder="Ej: 2">
+                        </div>
+                        <div class="calc-campo">
+                            <label for="calc-cupo">¿Incluir Cupo Todo Incluido?</label>
+                            <select id="calc-cupo">
+                                <option value="0">No</option>
+                                <option value="70000">Sí · 1 persona — $70.000</option>
+                                <option value="140000">Sí · 2 personas — $140.000</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="calc-resultado">
+                        <span>Total Estimado:</span>
+                        <span class="total-valor" id="calc-total">$85.000</span>
+                    </div>
+                    <button type="button" class="btn-registrar-calculo" onclick="registrarCalculo()">
+                        <i class="fa-solid fa-check"></i> Registrar y Continuar a Consumos
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HABITACIONES -->
+        <div id="seccion-habitaciones" class="seccion-vista">
+            <div class="habitaciones-header">
+                <h2 style="font-family:'Playfair Display',serif;color:var(--color-warm-wood);font-size:26px;">
+                    <i class="fa-solid fa-bed" style="margin-right:12px;color:var(--color-bow)"></i>Catálogo de Habitaciones
+                </h2>
+                <div class="habitaciones-filtros">
+                    <button class="filtro-btn activo" onclick="filtrarHabs('todas',this)">Todas</button>
+                    <button class="filtro-btn" onclick="filtrarHabs('disponible',this)">Disponibles</button>
+                    <button class="filtro-btn" onclick="filtrarHabs('ocupada',this)">Ocupadas</button>
+                    <button class="filtro-btn" onclick="filtrarHabs('mantenimiento',this)">Mantenimiento</button>
+                </div>
+            </div>
+            <div class="habitaciones-grid" id="habitaciones-grid"></div>
+        </div>
+
+        <!-- REGISTRAR INGRESO -->
+        <div id="seccion-checkin" class="seccion-vista">
+            <section class="modulo" style="max-width:650px;">
+                <div class="modulo-header">
+                    <i class="fa-solid fa-user-plus icon-ingreso"></i>
+                    <h2>Registrar Ingreso</h2>
+                </div>
+                <form id="form-checkin">
+                    <p class="form-seccion-titulo">Datos del Huésped Principal</p>
+                    <div class="form-fila">
+                        <div class="form-campo"><label for="apellido">Apellido</label><input type="text" id="apellido" required placeholder="Apellido completo"></div>
+                        <div class="form-campo"><label for="nombre">Nombre</label><input type="text" id="nombre" required placeholder="Nombre completo"></div>
+                    </div>
+                    <div class="form-fila">
+                        <div class="form-campo"><label for="documento">Documento de Identidad</label><input type="text" id="documento" required placeholder="Ej: 1001234567"></div>
+                        <div class="form-campo"><label for="telefono">Teléfono</label><input type="text" id="telefono" placeholder="Ej: 3101234567"></div>
+                    </div>
+                    <div class="form-fila">
+                        <div class="form-campo"><label for="email">Correo Electrónico</label><input type="email" id="email" placeholder="correo@ejemplo.com"></div>
+                        <div class="form-campo"><label for="habitacion">Número de Habitación</label><input type="number" id="habitacion" required placeholder="Ej: 101"></div>
+                    </div>
+                    <p class="form-seccion-titulo">Fechas de Estadía</p>
+                    <div class="form-fila">
+                        <div class="form-campo"><label for="fecha-ingreso">Fecha de Ingreso</label><input type="date" id="fecha-ingreso" required></div>
+                        <div class="form-campo"><label for="fecha-salida">Fecha de Salida</label><input type="date" id="fecha-salida" required></div>
+                    </div>
+                    <p class="form-seccion-titulo">Acompañantes <span style="font-size:13px;font-weight:400;">(opcional)</span></p>
+                    <div id="lista-acompanantes"></div>
+                    <button type="button" class="btn-agregar-acomp" onclick="agregarAcompanante()"><i class="fa-solid fa-plus"></i> Agregar Acompañante</button>
+                    <button type="submit" class="btn-ingreso" style="margin-top:25px;">Confirmar Ingreso</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- PARQUEADERO -->
+        <div id="seccion-parqueadero" class="seccion-vista">
+            <div style="display:flex; flex-wrap:wrap; gap:30px; align-items:flex-start;">
+
+                <!-- Formulario asignar espacio -->
+                <section class="modulo" style="max-width:400px;">
                     <div class="modulo-header">
                         <i class="fa-solid fa-square-parking icon-consumo"></i>
                         <h2>Parqueadero</h2>
                     </div>
-                    <p style="color:var(--color-leaf); margin-top:10px;">Sección en construcción.</p>
-                </section>
-            </div>
-
-            <!-- MÓDULO CARGAR CONSUMO -->
-            <div id="seccion-consumo" class="seccion-vista">
-                <section class="modulo modulo-individual">
-                    <div class="modulo-header">
-                        <i class="fa-solid fa-concierge-bell icon-consumo"></i>
-                        <h2>Registrar Consumo</h2>
-                    </div>
-                    <!-- Resumen de reserva registrada -->
-                    <div class="resumen-registro" id="resumen-consumo">
-                        <h4><i class="fa-solid fa-clipboard-check" style="margin-right:8px;color:var(--color-bow)"></i>Reserva Registrada</h4>
-                        <div class="resumen-fila"><span>Habitación</span><span id="res-habitacion">—</span></div>
-                        <div class="resumen-fila"><span>Estadía</span><span id="res-estadia">—</span></div>
-                        <div class="resumen-fila"><span>Días</span><span id="res-dias">—</span></div>
-                        <div class="resumen-fila"><span>Cupo Todo Incluido</span><span id="res-cupo">—</span></div>
-                        <div class="resumen-fila"><span>Total Habitación</span><span id="res-total">—</span></div>
-                    </div>
-
-                    <form id="form-consumo">
-                        <label for="num-hab-consumo">Número de Habitación</label>
-                        <input type="number" id="num-hab-consumo" required placeholder="Ej: 101">
-
-                        <label for="servicio">Concepto del Consumo</label>
-                        <select id="servicio" onchange="actualizarMonto()">
-                            <option value="Minibar|0">Minibar / Bebidas</option>
-                            <option value="Restaurante|0">Restaurante / Comidas</option>
-                            <option value="Lavanderia|0">Servicio de Lavandería</option>
-                            <option value="Piscina|20000">Piscina — $20.000 por persona</option>
-                            <option value="Gimnasio|25000">Gimnasio — $25.000 por persona</option>
-                            <option value="Spa|40000">Spa — $40.000 por persona</option>
-                        </select>
-
-                        <label for="personas-consumo" id="label-personas" style="display:none">Número de Personas</label>
-                        <input type="number" id="personas-consumo" placeholder="Ej: 2" min="1" value="1" style="display:none">
-
-                        <label for="monto">Valor del Consumo ($)</label>
-                        <input type="number" id="monto" required placeholder="Valor en pesos">
-
-                        <button type="submit" class="btn-consumo">Cargar Consumo</button>
+                    <p style="color:var(--color-leaf);font-size:14px;margin-bottom:20px;">
+                        Ingresa el número de habitación para asignar automáticamente el espacio de parqueo.
+                    </p>
+                    <form id="form-parqueadero">
+                        <label for="hab-parqueadero">Número de Habitación</label>
+                        <input type="number" id="hab-parqueadero" required placeholder="Ej: 101">
+                        <label for="placa-parqueadero">Placa del Vehículo</label>
+                        <input type="text" id="placa-parqueadero" required placeholder="Ej: ABC123">
+                        <button type="submit" class="btn-consumo" style="margin-top:20px;">
+                            <i class="fa-solid fa-car"></i> Asignar Espacio
+                        </button>
                     </form>
                 </section>
-            </div>
 
-            <!-- MÓDULO SALIDA -->
-            <div id="seccion-checkout" class="seccion-vista">
-                <section class="modulo modulo-individual">
+                <!-- Mapa de espacios -->
+                <section class="modulo" style="flex:1; min-width:320px;">
                     <div class="modulo-header">
-                        <i class="fa-solid fa-receipt icon-salida"></i>
-                        <h2>Salida</h2>
+                        <i class="fa-solid fa-map icon-salida"></i>
+                        <h2>Estado del Parqueadero</h2>
                     </div>
-                    <form id="form-checkout">
-                        <label for="num-hab-salida">Número de Habitación</label>
-                        <input type="number" id="num-hab-salida" required placeholder="Ej: 101">
-
-                        <button type="submit" class="btn-salida">Generar Cuenta y Facturar</button>
-                    </form>
+                    <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+                        <span style="font-size:13px; display:flex; align-items:center; gap:6px;"><span style="width:14px;height:14px;background:rgba(134,136,89,0.3);border-radius:4px;display:inline-block;"></span> Libre</span>
+                        <span style="font-size:13px; display:flex; align-items:center; gap:6px;"><span style="width:14px;height:14px;background:rgba(126,38,37,0.4);border-radius:4px;display:inline-block;"></span> Ocupado</span>
+                    </div>
+                    <div id="mapa-parqueadero" style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;"></div>
                 </section>
             </div>
+        </div>
 
-        </main>
-    </div>
+        <!-- CARGAR CONSUMO -->
+        <div id="seccion-consumo" class="seccion-vista">
+            <section class="modulo modulo-individual">
+                <div class="modulo-header"><i class="fa-solid fa-concierge-bell icon-consumo"></i><h2>Registrar Consumo</h2></div>
+                <div class="resumen-registro" id="resumen-consumo">
+                    <h4><i class="fa-solid fa-clipboard-check" style="margin-right:8px;color:var(--color-bow)"></i>Reserva Registrada</h4>
+                    <div class="resumen-fila"><span>Habitación</span><span id="res-habitacion">—</span></div>
+                    <div class="resumen-fila"><span>Estadía</span><span id="res-estadia">—</span></div>
+                    <div class="resumen-fila"><span>Días</span><span id="res-dias">—</span></div>
+                    <div class="resumen-fila"><span>Cupo Todo Incluido</span><span id="res-cupo">—</span></div>
+                    <div class="resumen-fila"><span>Total Habitación</span><span id="res-total">—</span></div>
+                </div>
+                <form id="form-consumo">
+                    <label for="num-hab-consumo">Número de Habitación</label>
+                    <input type="number" id="num-hab-consumo" required placeholder="Ej: 101">
+                    <label for="servicio">Concepto del Consumo</label>
+                    <select id="servicio" onchange="actualizarMonto()">
+                        <option value="Minibar|0">Minibar / Bebidas</option>
+                        <option value="Restaurante|0">Restaurante / Comidas</option>
+                        <option value="Lavanderia|0">Servicio de Lavandería</option>
+                        <option value="Piscina|20000">Piscina — $20.000 por persona</option>
+                        <option value="Gimnasio|25000">Gimnasio — $25.000 por persona</option>
+                        <option value="Spa|40000">Spa — $40.000 por persona</option>
+                    </select>
+                    <label for="personas-consumo" id="label-personas" style="display:none">Número de Personas</label>
+                    <input type="number" id="personas-consumo" placeholder="Ej: 2" min="1" value="1" style="display:none">
+                    <label for="monto">Valor del Consumo ($)</label>
+                    <input type="number" id="monto" required placeholder="Valor en pesos">
+                    <button type="submit" class="btn-consumo">Cargar Consumo</button>
+                </form>
+            </section>
+        </div>
 
-    <script>
-        // Calculador de precios
-        function calcularTotal() {
-            const habitacion = parseInt(document.getElementById('calc-habitacion').value || 0);
-            const estadia   = parseInt(document.getElementById('calc-estadia').value   || 0);
-            const dias      = parseInt(document.getElementById('calc-dias').value      || 1);
-            const cupo      = parseInt(document.getElementById('calc-cupo').value      || 0);
-            const total     = habitacion + (estadia * dias) + cupo;
-            document.getElementById('calc-total').textContent = '$' + total.toLocaleString('es-CO');
-        }
+        <!-- SALIDA -->
+        <div id="seccion-checkout" class="seccion-vista">
+            <section class="modulo" style="max-width:620px;">
+                <div class="modulo-header"><i class="fa-solid fa-receipt icon-salida"></i><h2>Salida / Facturación</h2></div>
+                <form id="form-checkout">
+                    <label for="num-hab-salida">Número de Habitación</label>
+                    <input type="number" id="num-hab-salida" required placeholder="Ej: 101">
+                    <button type="button" class="btn-salida" onclick="buscarCuenta()" style="margin-top:16px;">
+                        <i class="fa-solid fa-magnifying-glass"></i> Buscar Cuenta
+                    </button>
+                </form>
+                <div id="cuenta-detalle" style="display:none; margin-top:25px;">
+                    <p class="form-seccion-titulo">Resumen de Cuenta</p>
+                    <div class="resumen-fila"><span>Huésped</span><span id="ct-huesped">—</span></div>
+                    <div class="resumen-fila"><span>Fechas</span><span id="ct-fechas">—</span></div>
+                    <div class="cuenta-lista" id="cuenta-items"></div>
+                    <div class="cuenta-total-box">
+                        <div class="cuenta-fila"><span>Total Habitación</span><span id="ct-habitacion">$0</span></div>
+                        <div class="cuenta-fila"><span>Total Consumos</span><span id="ct-consumos">$0</span></div>
+                        <div class="cuenta-fila total"><span>TOTAL GENERAL</span><span id="ct-total">$0</span></div>
+                    </div>
+                    <label for="metodo-pago" style="margin-top:20px;">Método de Pago</label>
+                    <select id="metodo-pago">
+                        <option value="efectivo">Efectivo</option>
+                        <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                        <option value="transferencia">Transferencia Bancaria</option>
+                    </select>
+                    <button type="button" class="btn-salida" onclick="generarFactura()" style="margin-top:20px;">
+                        <i class="fa-solid fa-file-invoice"></i> Generar Factura y Hacer Checkout
+                    </button>
+                </div>
+            </section>
+        </div>
 
-        ['calc-habitacion','calc-estadia','calc-dias','calc-cupo'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-                el.addEventListener('change', calcularTotal);
-                el.addEventListener('input',  calcularTotal);
+        <!-- REPORTE DE OCUPACIÓN -->
+        <div id="seccion-reporte" class="seccion-vista">
+            <div style="max-width:900px;">
+                <h2 style="font-family:'Playfair Display',serif;color:var(--color-warm-wood);font-size:26px;margin-bottom:25px;">
+                    <i class="fa-solid fa-chart-bar" style="margin-right:12px;color:var(--color-bow)"></i>Reporte de Ocupación
+                </h2>
+
+                <!-- Filtro por fechas -->
+                <div class="modulo" style="margin-bottom:30px;">
+                    <div class="form-fila">
+                        <div class="form-campo">
+                            <label for="reporte-desde">Fecha Desde</label>
+                            <input type="date" id="reporte-desde">
+                        </div>
+                        <div class="form-campo">
+                            <label for="reporte-hasta">Fecha Hasta</label>
+                            <input type="date" id="reporte-hasta">
+                        </div>
+                        <div class="form-campo" style="display:flex;align-items:flex-end;">
+                            <button type="button" class="btn-consumo" style="margin-top:0;" onclick="generarReporte()">
+                                <i class="fa-solid fa-magnifying-glass"></i> Generar Reporte
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados -->
+                <div id="reporte-resultados" style="display:none;">
+                    <div id="reporte-resumen" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:25px;"></div>
+                    <div class="modulo">
+                        <table style="width:100%;border-collapse:collapse;font-size:14px;">
+                            <thead>
+                                <tr style="border-bottom:2px solid rgba(126,38,37,0.2);">
+                                    <th style="text-align:left;padding:10px;color:var(--color-warm-wood);font-family:'Playfair Display',serif;">Habitación</th>
+                                    <th style="text-align:left;padding:10px;color:var(--color-warm-wood);font-family:'Playfair Display',serif;">Tipo</th>
+                                    <th style="text-align:left;padding:10px;color:var(--color-warm-wood);font-family:'Playfair Display',serif;">Huésped</th>
+                                    <th style="text-align:left;padding:10px;color:var(--color-warm-wood);font-family:'Playfair Display',serif;">Ingreso</th>
+                                    <th style="text-align:left;padding:10px;color:var(--color-warm-wood);font-family:'Playfair Display',serif;">Salida</th>
+                                    <th style="text-align:left;padding:10px;color:var(--color-warm-wood);font-family:'Playfair Display',serif;">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reporte-tabla"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="reporte-vacio" style="display:none;text-align:center;padding:40px;color:var(--color-leaf);">
+                    <i class="fa-solid fa-calendar-xmark" style="font-size:40px;margin-bottom:15px;display:block;"></i>
+                    No hay reservas en ese rango de fechas.
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // Calculador
+    function calcularTotal() {
+        const h = parseInt(document.getElementById('calc-habitacion').value||0);
+        const e = parseInt(document.getElementById('calc-estadia').value||0);
+        const d = parseInt(document.getElementById('calc-dias').value||1);
+        const c = parseInt(document.getElementById('calc-cupo').value||0);
+        document.getElementById('calc-total').textContent = '$' + (h+(e*d)+c).toLocaleString('es-CO');
+    }
+    ['calc-habitacion','calc-estadia','calc-dias','calc-cupo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.addEventListener('change', calcularTotal); el.addEventListener('input', calcularTotal); }
+    });
+
+    // Consumo monto
+    function actualizarMonto() {
+        const select = document.getElementById('servicio');
+        const precio = parseInt(select.value.split('|')[1]||0);
+        const labelP = document.getElementById('label-personas');
+        const inputP = document.getElementById('personas-consumo');
+        const inputM = document.getElementById('monto');
+        if (precio > 0) { labelP.style.display='block'; inputP.style.display='block'; inputM.value=precio*parseInt(inputP.value||1); }
+        else { labelP.style.display='none'; inputP.style.display='none'; inputM.value=''; }
+    }
+    document.getElementById('personas-consumo')?.addEventListener('input', actualizarMonto);
+
+    // Registrar cálculo
+    function registrarCalculo() {
+        const habS = document.getElementById('calc-habitacion');
+        const estS = document.getElementById('calc-estadia');
+        const dias = document.getElementById('calc-dias').value;
+        const cupS = document.getElementById('calc-cupo');
+        const total = document.getElementById('calc-total').textContent;
+        document.getElementById('res-habitacion').textContent = habS.options[habS.selectedIndex].text;
+        document.getElementById('res-estadia').textContent    = estS.options[estS.selectedIndex].text;
+        document.getElementById('res-dias').textContent       = dias + (dias==1?' día':' días');
+        document.getElementById('res-cupo').textContent       = cupS.value=='0'?'No':cupS.options[cupS.selectedIndex].text;
+        document.getElementById('res-total').textContent      = total;
+        document.getElementById('resumen-consumo').classList.add('visible');
+        document.querySelectorAll('.menu a').forEach(a=>a.classList.remove('active'));
+        document.querySelector('[data-seccion="consumo"]').classList.add('active');
+        document.querySelectorAll('.seccion-vista').forEach(s=>s.classList.remove('activa'));
+        document.getElementById('seccion-consumo').classList.add('activa');
+        mostrarToast('Precio estimado registrado.');
+    }
+
+    // Acompañantes
+    let contAcomp = 0;
+    function agregarAcompanante() {
+        contAcomp++;
+        const div = document.createElement('div');
+        div.className = 'acomp-card';
+        div.id = 'acomp-' + contAcomp;
+        div.innerHTML = `<button type="button" class="btn-quitar" onclick="document.getElementById('acomp-${contAcomp}').remove()"><i class="fa-solid fa-times"></i> Quitar</button><div class="form-fila"><div class="form-campo"><label>Apellido</label><input type="text" name="acomp_apellido[]" placeholder="Apellido"></div><div class="form-campo"><label>Nombre</label><input type="text" name="acomp_nombre[]" placeholder="Nombre"></div></div><div class="form-campo" style="margin-top:8px;"><label>Documento</label><input type="text" name="acomp_documento[]" placeholder="Documento"></div>`;
+        document.getElementById('lista-acompanantes').appendChild(div);
+    }
+
+    // Toast
+    function mostrarToast(mensaje, error=false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-confirmacion';
+        toast.style.backgroundColor = error ? '#7E2625' : '#292F17';
+        toast.innerHTML = `<i class="fa-solid fa-${error?'circle-xmark':'circle-check'}" style="margin-right:8px;color:${error?'#fca5a5':'#86efac'}"></i> ${mensaje}`;
+        document.body.appendChild(toast);
+        setTimeout(()=>toast.classList.add('visible'),100);
+        setTimeout(()=>{ toast.classList.remove('visible'); setTimeout(()=>toast.remove(),400); },4000);
+    }
+
+    // Filtrar habitaciones
+    function filtrarHabs(estado, btn) {
+        document.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('activo'));
+        btn.classList.add('activo');
+        document.querySelectorAll('.hab-card').forEach(card=>{
+            card.style.display = (estado==='todas'||card.dataset.estado===estado)?'block':'none';
+        });
+    }
+
+    // Cargar habitaciones desde BD
+    async function cargarHabitaciones() {
+        try {
+            const res  = await fetch('server.php?accion=obtener_habitaciones');
+            const json = await res.json();
+            if (!json.ok) return;
+            const grid = document.getElementById('habitaciones-grid');
+            grid.innerHTML = '';
+            const iconos = { disponible:'fa-circle-check', ocupada:'fa-circle-xmark', mantenimiento:'fa-wrench' };
+            const textos = { disponible:'Disponible', ocupada:'Ocupada', mantenimiento:'Mantenimiento' };
+            json.habitaciones.forEach(h => {
+                grid.innerHTML += `<div class="hab-card" data-estado="${h.estado}"><div class="hab-numero">${h.numero}</div><div class="hab-tipo">${h.tipo}</div><div class="hab-precio">$${Number(h.precio_noche).toLocaleString('es-CO')}</div><div class="hab-estado ${h.estado}"><i class="fa-solid ${iconos[h.estado]}"></i> ${textos[h.estado]}</div></div>`;
+            });
+        } catch(e) { console.log('Error cargando habitaciones',e); }
+    }
+
+    // Buscar cuenta
+    async function buscarCuenta() {
+        const hab = document.getElementById('num-hab-salida').value;
+        if (!hab) { mostrarToast('Ingresa el número de habitación.',true); return; }
+        try {
+            const res  = await fetch('server.php?accion=obtener_cuenta&habitacion='+hab);
+            const json = await res.json();
+            if (json.ok) {
+                document.getElementById('ct-huesped').textContent   = json.huesped;
+                document.getElementById('ct-fechas').textContent    = json.fecha_ingreso+' → '+json.fecha_salida+' ('+json.dias+' día/s)';
+                document.getElementById('ct-habitacion').textContent = '$'+Number(json.total_habitacion).toLocaleString('es-CO');
+                document.getElementById('ct-consumos').textContent  = '$'+Number(json.total_consumos).toLocaleString('es-CO');
+                document.getElementById('ct-total').textContent     = '$'+Number(json.total_general).toLocaleString('es-CO');
+                const lista = document.getElementById('cuenta-items');
+                lista.innerHTML = '';
+                json.consumos.forEach(c=>{ lista.innerHTML+='<div class="cuenta-item"><span>'+c.concepto+'</span><span>$'+Number(c.valor).toLocaleString('es-CO')+'</span></div>'; });
+                const det = document.getElementById('cuenta-detalle');
+                det.style.display='block';
+                det.dataset.reserva=json.id_reserva;
+                det.dataset.totalHab=json.total_habitacion;
+                det.dataset.totalConsumos=json.total_consumos;
+                det.dataset.totalGeneral=json.total_general;
+            } else { mostrarToast(json.error||'No se encontró la reserva.',true); }
+        } catch(e) { mostrarToast('Error de conexión con el servidor.',true); }
+    }
+
+    // Generar factura
+    async function generarFactura() {
+        const det    = document.getElementById('cuenta-detalle');
+        const metodo = document.getElementById('metodo-pago').value;
+        const datos  = {
+            id_reserva:       det.dataset.reserva,
+            total_habitacion: det.dataset.totalHab,
+            total_consumos:   det.dataset.totalConsumos,
+            total_general:    det.dataset.totalGeneral,
+            metodo_pago:      metodo
+        };
+        try {
+            const res  = await fetch('server.php?accion=generar_factura',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(datos) });
+            const json = await res.json();
+            if (json.ok) {
+                // Generar PDF
+                generarPDF(metodo);
+                mostrarToast('Factura generada y descargada como PDF.');
+                det.style.display='none';
+                document.getElementById('form-checkout').reset();
+                cargarHabitaciones();
+            } else {
+                mostrarToast(json.error||'Error al generar factura.',true);
             }
+        } catch(e) { mostrarToast('Error de conexión con el servidor.',true); }
+    }
+
+    function generarPDF(metodo) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        const huesped   = document.getElementById('ct-huesped').textContent;
+        const fechas    = document.getElementById('ct-fechas').textContent;
+        const totalHab  = document.getElementById('ct-habitacion').textContent;
+        const totalCon  = document.getElementById('ct-consumos').textContent;
+        const totalGen  = document.getElementById('ct-total').textContent;
+        const habitacion = document.getElementById('num-hab-salida').value;
+
+        // Colores
+        const rojoVino  = [90, 24, 24];
+        const verdeOsc  = [41, 47, 23];
+        const beige     = [241, 236, 219];
+
+        // Fondo encabezado
+        doc.setFillColor(...verdeOsc);
+        doc.rect(0, 0, 210, 40, 'F');
+
+        // Título
+        doc.setTextColor(241, 236, 219);
+        doc.setFontSize(22);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Hotel Brisa Colombia', 105, 18, { align: 'center' });
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'normal');
+        doc.text('Descansa, respira y disfruta.', 105, 27, { align: 'center' });
+        doc.setFontSize(10);
+        doc.text('Factura de Estadía', 105, 35, { align: 'center' });
+
+        // Número de factura y fecha
+        doc.setTextColor(...verdeOsc);
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'bold');
+        const fechaEmision = new Date().toLocaleDateString('es-CO', { year:'numeric', month:'long', day:'numeric' });
+        doc.text('Fecha de emisión: ' + fechaEmision, 14, 52);
+        doc.text('Habitación N°: ' + habitacion, 14, 60);
+
+        // Línea separadora
+        doc.setDrawColor(...rojoVino);
+        doc.setLineWidth(0.8);
+        doc.line(14, 65, 196, 65);
+
+        // Datos del huésped
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...rojoVino);
+        doc.text('Datos del Huésped', 14, 75);
+
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...verdeOsc);
+        doc.text('Huésped:', 14, 84);
+        doc.setFont('helvetica', 'bold');
+        doc.text(huesped, 50, 84);
+
+        doc.setFont('helvetica', 'normal');
+        doc.text('Fechas:', 14, 92);
+        doc.setFont('helvetica', 'bold');
+        doc.text(fechas, 50, 92);
+
+        // Línea
+        doc.setDrawColor(200, 200, 200);
+        doc.setLineWidth(0.3);
+        doc.line(14, 98, 196, 98);
+
+        // Consumos
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...rojoVino);
+        doc.text('Detalle de Consumos', 14, 108);
+
+        let y = 118;
+        const items = document.querySelectorAll('#cuenta-items .cuenta-item');
+        doc.setFontSize(10);
+        items.forEach(item => {
+            const spans = item.querySelectorAll('span');
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...verdeOsc);
+            doc.text('• ' + spans[0].textContent, 14, y);
+            doc.setFont('helvetica', 'bold');
+            doc.text(spans[1].textContent, 180, y, { align: 'right' });
+            y += 9;
         });
 
-        // Consumo: mostrar personas y calcular monto automático
-        function actualizarMonto() {
-            const select   = document.getElementById('servicio');
-            const partes   = select.value.split('|');
-            const precio   = parseInt(partes[1] || 0);
-            const labelP   = document.getElementById('label-personas');
-            const inputP   = document.getElementById('personas-consumo');
-            const inputM   = document.getElementById('monto');
+        if (items.length === 0) {
+            doc.setFont('helvetica', 'italic');
+            doc.setTextColor(150, 150, 150);
+            doc.text('Sin consumos adicionales', 14, y);
+            y += 9;
+        }
 
-            if (precio > 0) {
-                labelP.style.display = 'block';
-                inputP.style.display = 'block';
-                inputM.value = precio * parseInt(inputP.value || 1);
+        // Línea
+        doc.setDrawColor(...rojoVino);
+        doc.setLineWidth(0.5);
+        doc.line(14, y + 2, 196, y + 2);
+        y += 12;
+
+        // Totales
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...verdeOsc);
+        doc.text('Total Habitación:', 120, y);
+        doc.setFont('helvetica', 'bold');
+        doc.text(totalHab, 196, y, { align: 'right' });
+        y += 9;
+
+        doc.setFont('helvetica', 'normal');
+        doc.text('Total Consumos:', 120, y);
+        doc.setFont('helvetica', 'bold');
+        doc.text(totalCon, 196, y, { align: 'right' });
+        y += 9;
+
+        // Caja total general
+        doc.setFillColor(...rojoVino);
+        doc.roundedRect(110, y, 86, 14, 3, 3, 'F');
+        doc.setTextColor(241, 236, 219);
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text('TOTAL GENERAL', 120, y + 9);
+        doc.text(totalGen, 193, y + 9, { align: 'right' });
+        y += 22;
+
+        // Método de pago
+        doc.setTextColor(...verdeOsc);
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        doc.text('Método de pago: ', 14, y);
+        doc.setFont('helvetica', 'bold');
+        const metodos = { efectivo:'Efectivo', tarjeta:'Tarjeta de Crédito/Débito', transferencia:'Transferencia Bancaria' };
+        doc.text(metodos[metodo] || metodo, 55, y);
+
+        // Pie de página
+        doc.setFillColor(...verdeOsc);
+        doc.rect(0, 272, 210, 25, 'F');
+        doc.setTextColor(241, 236, 219);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.text('¡Gracias por hospedarse en Hotel Brisa Colombia!', 105, 282, { align: 'center' });
+        doc.text('Descansa, respira y disfruta. • © 2026 Hotel Brisa Colombia', 105, 290, { align: 'center' });
+
+        // Descargar
+        doc.save('Factura_Habitacion_' + habitacion + '_' + new Date().toISOString().slice(0,10) + '.pdf');
+    }
+
+    // ===== PARQUEADERO =====
+    async function cargarParqueadero() {
+        try {
+            const res  = await fetch('server.php?accion=obtener_parqueadero');
+            const json = await res.json();
+            if (!json.ok) return;
+            const mapa = document.getElementById('mapa-parqueadero');
+            if (!mapa) return;
+            mapa.innerHTML = '';
+            json.espacios.forEach(e => {
+                const ocupado = e.estado === 'ocupado';
+                mapa.innerHTML += `
+                    <div style="background:${ocupado?'rgba(126,38,37,0.15)':'rgba(134,136,89,0.15)'};border:1px solid ${ocupado?'rgba(126,38,37,0.3)':'rgba(134,136,89,0.3)'};border-radius:10px;padding:10px;text-align:center;">
+                        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:${ocupado?'var(--color-bow)':'var(--color-warm-wood)'};">${e.numero_espacio}</div>
+                        <div style="font-size:11px;color:${ocupado?'var(--color-bow)':'var(--color-leaf)'};">${ocupado?'Ocupado':'Libre'}</div>
+                        ${ocupado&&e.placa?`<div style="font-size:11px;font-weight:600;color:var(--color-warm-wood);margin-top:2px;">${e.placa}</div>`:''}
+                    </div>`;
+            });
+        } catch(e) { console.log('Error parqueadero',e); }
+    }
+
+    document.getElementById('form-parqueadero')?.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const hab   = document.getElementById('hab-parqueadero').value;
+        const placa = document.getElementById('placa-parqueadero').value;
+        try {
+            const res  = await fetch('server.php?accion=asignar_parqueadero', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ habitacion: hab, placa: placa })
+            });
+            const json = await res.json();
+            if (json.ok) {
+                mostrarToast('Espacio ' + json.espacio + ' asignado correctamente.');
+                document.getElementById('form-parqueadero').reset();
+                cargarParqueadero();
             } else {
-                labelP.style.display = 'none';
-                inputP.style.display = 'none';
-                inputM.value = '';
+                mostrarToast(json.error || 'Error al asignar espacio.', true);
             }
+        } catch(e) { mostrarToast('Error de conexión.', true); }
+    });
+
+    // ===== REGISTRAR INGRESO =====
+    document.getElementById('form-checkin')?.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const fechaIngreso = document.getElementById('fecha-ingreso').value;
+        const fechaSalida  = document.getElementById('fecha-salida').value;
+        if (!fechaIngreso || !fechaSalida) {
+            mostrarToast('Por favor selecciona las fechas de estadía.', true);
+            return;
         }
-
-        const inputPersonas = document.getElementById('personas-consumo');
-        if (inputPersonas) inputPersonas.addEventListener('input', actualizarMonto);
-
-        // Registrar cálculo y pasar a consumos
-        function registrarCalculo() {
-            const habSelect  = document.getElementById('calc-habitacion');
-            const estSelect  = document.getElementById('calc-estadia');
-            const dias       = document.getElementById('calc-dias').value;
-            const cupoSelect = document.getElementById('calc-cupo');
-            const total      = document.getElementById('calc-total').textContent;
-
-            // Mostrar resumen en consumos
-            document.getElementById('res-habitacion').textContent = habSelect.options[habSelect.selectedIndex].text;
-            document.getElementById('res-estadia').textContent    = estSelect.options[estSelect.selectedIndex].text;
-            document.getElementById('res-dias').textContent       = dias + (dias == 1 ? ' día' : ' días');
-            document.getElementById('res-cupo').textContent       = cupoSelect.value == '0' ? 'No' : cupoSelect.options[cupoSelect.selectedIndex].text;
-            document.getElementById('res-total').textContent      = total;
-            document.getElementById('resumen-consumo').classList.add('visible');
-
-            // Navegar a consumos
-            document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
-            document.querySelector('[data-seccion="consumo"]').classList.add('active');
-            document.querySelectorAll('.seccion-vista').forEach(s => s.classList.remove('activa'));
-            document.getElementById('seccion-consumo').classList.add('activa');
-
-            // Toast de confirmación
-            const toast = document.createElement('div');
-            toast.className = 'toast-confirmacion';
-            toast.innerHTML = '<i class="fa-solid fa-circle-check" style="margin-right:8px;color:#86efac"></i> Reserva registrada correctamente';
-            document.body.appendChild(toast);
-            setTimeout(() => toast.classList.add('visible'), 100);
-            setTimeout(() => {
-                toast.classList.remove('visible');
-                setTimeout(() => toast.remove(), 400);
-            }, 3000);
-        }
-
-        // Navegación entre secciones
-        const enlaces  = document.querySelectorAll('.menu a');
-        const secciones = document.querySelectorAll('.seccion-vista');
-
-        enlaces.forEach(enlace => {
-            enlace.addEventListener('click', function(e) {
-                e.preventDefault();
-                const seccion = this.dataset.seccion;
-                enlaces.forEach(a => a.classList.remove('active'));
-                this.classList.add('active');
-                secciones.forEach(s => s.classList.remove('activa'));
-                document.getElementById('seccion-' + seccion).classList.add('activa');
+        const acompanantes = [];
+        document.querySelectorAll('.acomp-card').forEach(card => {
+            acompanantes.push({
+                nombre:    card.querySelector('[name="acomp_nombre[]"]').value,
+                apellido:  card.querySelector('[name="acomp_apellido[]"]').value,
+                documento: card.querySelector('[name="acomp_documento[]"]').value
             });
         });
-    </script>
+        const datos = {
+            nombre:        document.getElementById('nombre').value,
+            apellido:      document.getElementById('apellido').value,
+            documento:     document.getElementById('documento').value,
+            telefono:      document.getElementById('telefono').value,
+            email:         document.getElementById('email').value,
+            habitacion:    document.getElementById('habitacion').value,
+            fecha_ingreso: fechaIngreso,
+            fecha_salida:  fechaSalida,
+            acompanantes:  acompanantes
+        };
+        try {
+            const res  = await fetch('server.php?accion=registrar_ingreso', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            });
+            const json = await res.json();
+            if (json.ok) {
+                mostrarToast('Ingreso registrado correctamente.');
+                document.getElementById('form-checkin').reset();
+                document.getElementById('lista-acompanantes').innerHTML = '';
+                document.querySelectorAll('.menu a').forEach(a=>a.classList.remove('active'));
+                document.querySelector('[data-seccion="consumo"]').classList.add('active');
+                document.querySelectorAll('.seccion-vista').forEach(s=>s.classList.remove('activa'));
+                document.getElementById('seccion-consumo').classList.add('activa');
+            } else {
+                mostrarToast(json.error || 'Error al registrar.', true);
+            }
+        } catch(err) {
+            mostrarToast('Error de conexión con el servidor.', true);
+        }
+    });
 
-    <script src="app.js"></script>
+    // Cargar habitaciones al hacer clic en el menú
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelector('[data-seccion="habitaciones"]')?.addEventListener('click', cargarHabitaciones);
+        document.querySelector('[data-seccion="parqueadero"]')?.addEventListener('click', cargarParqueadero);
+    });
+
+    // ===== REPORTE DE OCUPACIÓN =====
+    async function generarReporte() {
+        const desde = document.getElementById('reporte-desde').value;
+        const hasta = document.getElementById('reporte-hasta').value;
+        if (!desde || !hasta) { mostrarToast('Selecciona las fechas.', true); return; }
+        try {
+            const res  = await fetch('server.php?accion=reporte_ocupacion&desde='+desde+'&hasta='+hasta);
+            const json = await res.json();
+            const resultados = document.getElementById('reporte-resultados');
+            const vacio      = document.getElementById('reporte-vacio');
+
+            if (!json.ok || json.reservas.length === 0) {
+                resultados.style.display = 'none';
+                vacio.style.display = 'block';
+                return;
+            }
+
+            vacio.style.display = 'none';
+            resultados.style.display = 'block';
+
+            // Resumen
+            const resumen = document.getElementById('reporte-resumen');
+            resumen.innerHTML = `
+                <div style="background:var(--color-candle);border-radius:14px;padding:16px 24px;border:1px solid rgba(134,136,89,0.2);flex:1;min-width:140px;text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--color-bow);font-weight:600;">${json.total}</div>
+                    <div style="font-size:13px;color:var(--color-leaf);">Reservas</div>
+                </div>
+                <div style="background:var(--color-candle);border-radius:14px;padding:16px 24px;border:1px solid rgba(134,136,89,0.2);flex:1;min-width:140px;text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--color-bow);font-weight:600;">${json.completadas}</div>
+                    <div style="font-size:13px;color:var(--color-leaf);">Completadas</div>
+                </div>
+                <div style="background:var(--color-candle);border-radius:14px;padding:16px 24px;border:1px solid rgba(134,136,89,0.2);flex:1;min-width:140px;text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--color-bow);font-weight:600;">${json.activas}</div>
+                    <div style="font-size:13px;color:var(--color-leaf);">Activas</div>
+                </div>
+                <div style="background:var(--color-candle);border-radius:14px;padding:16px 24px;border:1px solid rgba(134,136,89,0.2);flex:1;min-width:140px;text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--color-bow);font-weight:600;">${json.pendientes}</div>
+                    <div style="font-size:13px;color:var(--color-leaf);">Pendientes</div>
+                </div>`;
+
+            // Tabla
+            const tabla = document.getElementById('reporte-tabla');
+            tabla.innerHTML = '';
+            const colores = { completada:'rgba(134,136,89,0.15)', activa:'rgba(126,38,37,0.1)', pendiente:'rgba(255,193,7,0.15)' };
+            const textos  = { completada:'Completada', activa:'Activa', pendiente:'Pendiente' };
+            json.reservas.forEach(r => {
+                tabla.innerHTML += `
+                    <tr style="border-bottom:1px solid rgba(134,136,89,0.1);">
+                        <td style="padding:10px;font-weight:600;color:var(--color-warm-wood);">${r.numero}</td>
+                        <td style="padding:10px;color:var(--color-leaf);">${r.tipo}</td>
+                        <td style="padding:10px;color:var(--color-leaf);">${r.huesped}</td>
+                        <td style="padding:10px;color:var(--color-leaf);">${r.fecha_ingreso}</td>
+                        <td style="padding:10px;color:var(--color-leaf);">${r.fecha_salida}</td>
+                        <td style="padding:10px;">
+                            <span style="background:${colores[r.estado]};padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500;">${textos[r.estado]}</span>
+                        </td>
+                    </tr>`;
+            });
+        } catch(e) { mostrarToast('Error de conexión.', true); }
+    }
+
+    // ===== RESERVAR / CONTACTO =====
+    function enviarReserva(e) {
+        e.preventDefault();
+        const nombre   = document.getElementById('res-nombre').value;
+        const telefono = document.getElementById('res-telefono').value;
+        const mensaje  = document.getElementById('res-mensaje').value;
+        const texto    = encodeURIComponent('Hola, soy ' + nombre + ' (' + telefono + '). ' + mensaje);
+        window.open('https://wa.me/573124567890?text=' + texto, '_blank');
+        mostrarToast('¡Redirigiendo a WhatsApp!');
+        document.getElementById('form-reservar').reset();
+    }
+
+    // ===== LOGIN =====
+    function entrarComoVisitante() {
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('menu-restringido').classList.remove('visible');
+    }
+
+    function cerrarSesion() {
+        document.getElementById('menu-restringido').classList.remove('visible');
+        document.getElementById('login-overlay').style.display = 'flex';
+        document.getElementById('login-usuario').value = '';
+        document.getElementById('login-password').value = '';
+        // Volver al panel principal
+        document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+        document.querySelector('[data-seccion="panel"]').classList.add('active');
+        document.querySelectorAll('.seccion-vista').forEach(s => s.classList.remove('activa'));
+        document.getElementById('seccion-panel').classList.add('activa');
+    }
+
+    document.getElementById('form-login')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const usuario  = document.getElementById('login-usuario').value;
+        const password = document.getElementById('login-password').value;
+        const error    = document.getElementById('login-error');
+
+        if (usuario === 'recepcionista' && password === 'hotel2026') {
+            document.getElementById('login-overlay').style.display = 'none';
+            document.getElementById('menu-restringido').classList.add('visible');
+            error.style.display = 'none';
+        } else {
+            error.style.display = 'block';
+        }
+    });
+
+    // Navegación
+    const enlaces = document.querySelectorAll('.menu a');
+    const secciones = document.querySelectorAll('.seccion-vista');
+    enlaces.forEach(enlace => {
+        enlace.addEventListener('click', function(e) {
+            e.preventDefault();
+            const seccion = this.dataset.seccion;
+            enlaces.forEach(a=>a.classList.remove('active'));
+            this.classList.add('active');
+            secciones.forEach(s=>s.classList.remove('activa'));
+            document.getElementById('seccion-'+seccion).classList.add('activa');
+        });
+    });
+</script>
+
+<script src="app.js"></script>
+    <!-- BURBUJA WHATSAPP -->
+    <a href="https://wa.me/573124567890?text=Hola,%20quiero%20información%20sobre%20el%20Hotel%20Brisa%20Colombia" 
+       target="_blank" class="whatsapp-bubble" title="Contáctanos por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
 </body>
 </html>

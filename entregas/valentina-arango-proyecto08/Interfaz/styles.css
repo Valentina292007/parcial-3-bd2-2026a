@@ -1,16 +1,16 @@
 /* Importar fuente moderna y elegante */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap');
 
-/* DEFINICIÓN DE VARIABLES DE COLOR (Tu Paleta) */
+/* DEFINICIÓN DE VARIABLES DE COLOR */
 :root {
-    --color-bow: #7E2625;        /* Rojo Lazo - Acentos y botones principales */
-    --color-warm-wood: #3C1B0F; /* Madera Cálida - Títulos y elementos oscuros */
-    --color-candle: #F1ECDB;     /* Vela - Fondo principal de tarjetas y inputs */
-    --color-leaf: #868859;       /* Verde Hoja - Iconos y estados */
-    --color-juniper: #292F17;    /* Enebro - Fondo del menú lateral y texto secundario oscuro */
-    --color-text-on-dark: #F1ECDB; /* Texto claro para fondos oscuros (Vela) */
-    --color-text-on-light: #292F17; /* Texto oscuro para fondos claros (Enebro) */
-    --color-bg-main: #EAE6D8;    /* Una variante muy sutil de Vela para el fondo general */
+    --color-bow: #7E2625;
+    --color-warm-wood: #3C1B0F;
+    --color-candle: #F1ECDB;
+    --color-leaf: #868859;
+    --color-juniper: #292F17;
+    --color-text-on-dark: #F1ECDB;
+    --color-text-on-light: #292F17;
+    --color-bg-main: #EAE6D8;
 }
 
 * {
@@ -26,19 +26,18 @@ body {
     min-height: 100vh;
 }
 
-/* Títulos con una fuente más elegante */
 h1, h2, h3, .brand h2 {
     font-family: 'Playfair Display', serif;
     font-weight: 600;
 }
 
-/* Contenedor del Dashboard tipo Aplicación */
+/* ===== DASHBOARD ===== */
 .dashboard-container {
     display: flex;
     min-height: 100vh;
 }
 
-/* --- MENÚ LATERAL (SIDEBAR) --- */
+/* ===== SIDEBAR ===== */
 .sidebar {
     width: 280px;
     background-color: var(--color-juniper);
@@ -53,14 +52,12 @@ h1, h2, h3, .brand h2 {
     display: flex;
     align-items: center;
     gap: 15px;
-    color: var(--color-bow); /* Acento rojo en el logo */
+    color: var(--color-bow);
     margin-bottom: 50px;
     padding-left: 10px;
 }
 
-.brand i {
-    font-size: 28px;
-}
+.brand i { font-size: 28px; }
 
 .brand h2 {
     font-size: 22px;
@@ -79,7 +76,7 @@ h1, h2, h3, .brand h2 {
     align-items: center;
     gap: 18px;
     text-decoration: none;
-    color: var(--color-leaf); /* Verde Hoja para enlaces inactivos */
+    color: var(--color-leaf);
     padding: 16px 20px;
     border-radius: 16px;
     font-size: 16px;
@@ -88,12 +85,12 @@ h1, h2, h3, .brand h2 {
 }
 
 .menu a:hover {
-    background-color: rgba(134, 136, 89, 0.1); /* Variación sutil de Verde Hoja */
+    background-color: rgba(134, 136, 89, 0.1);
     color: var(--color-text-on-dark);
 }
 
 .menu a.active {
-    background-color: var(--color-bow); /* Rojo Lazo para enlace activo */
+    background-color: var(--color-bow);
     color: var(--color-text-on-dark);
     box-shadow: 0 4px 15px rgba(126, 38, 37, 0.3);
 }
@@ -105,14 +102,13 @@ h1, h2, h3, .brand h2 {
     opacity: 0.8;
 }
 
-/* --- CONTENIDO PRINCIPAL --- */
+/* ===== CONTENIDO PRINCIPAL ===== */
 .main-content {
     flex-grow: 1;
     padding: 50px;
     overflow-y: auto;
 }
 
-/* Encabezado Superior */
 .top-header {
     display: flex;
     justify-content: space-between;
@@ -122,7 +118,7 @@ h1, h2, h3, .brand h2 {
 
 .top-header h1 {
     font-size: 32px;
-    color: var(--color-warm-wood); /* Madera Cálida para el título principal */
+    color: var(--color-warm-wood);
 }
 
 .top-header p {
@@ -131,7 +127,7 @@ h1, h2, h3, .brand h2 {
     margin-top: 6px;
 }
 
-/* Perfil de usuario arriba a la derecha */
+/* ===== PERFIL USUARIO ===== */
 .user-profile {
     display: flex;
     align-items: center;
@@ -142,9 +138,7 @@ h1, h2, h3, .brand h2 {
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
 
-.profile-info {
-    text-align: right;
-}
+.profile-info { text-align: right; }
 
 .user-name {
     display: block;
@@ -170,21 +164,14 @@ h1, h2, h3, .brand h2 {
     font-size: 22px;
 }
 
-/* --- DISEÑO DE TARJETAS (GRID) --- */
-.grid-modulos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 35px;
-}
-
-/* Estilo de cada tarjeta (Módulo) */
+/* ===== TARJETAS / MÓDULOS ===== */
 .modulo {
-    background-color: var(--color-candle); /* Fondo de tarjeta color Vela */
+    background-color: var(--color-candle);
     padding: 35px;
     border-radius: 28px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid rgba(134, 136, 89, 0.1); /* Borde sutil color Hoja */
+    border: 1px solid rgba(134, 136, 89, 0.1);
 }
 
 .modulo:hover {
@@ -210,37 +197,41 @@ h1, h2, h3, .brand h2 {
     color: var(--color-text-on-dark);
 }
 
-/* Colores de iconos basados en Verde Hoja y Enebro */
 .icon-ingreso { background-color: var(--color-leaf); }
 .icon-consumo { background-color: var(--color-juniper); }
-.icon-salida { background-color: var(--color-warm-wood); }
+.icon-salida  { background-color: var(--color-warm-wood); }
 
 .modulo h2 {
     font-size: 20px;
     color: var(--color-warm-wood);
 }
 
-/* Formulario e Inputs */
+.modulo-individual { max-width: 480px; }
+
+/* ===== FORMULARIOS ===== */
 label {
     display: block;
     margin-top: 18px;
+    margin-bottom: 8px;
     font-size: 14px;
     font-weight: 500;
     color: var(--color-leaf);
-    margin-bottom: 8px;
 }
 
 input[type="text"],
 input[type="number"],
 input[type="date"],
+input[type="email"],
+input[type="tel"],
 select {
     width: 100%;
     padding: 14px 18px;
-    background-color: #FAF8F2; /* Una variante aún más clara de Vela */
+    background-color: #FAF8F2;
     border: 1px solid rgba(134, 136, 89, 0.15);
     border-radius: 14px;
     font-size: 15px;
     color: var(--color-text-on-light);
+    font-family: 'Poppins', sans-serif;
     transition: all 0.3s ease;
 }
 
@@ -251,7 +242,7 @@ input:focus, select:focus {
     box-shadow: 0 0 0 4px rgba(134, 136, 89, 0.1);
 }
 
-/* Botones Modernizados con tu paleta */
+/* ===== BOTONES ===== */
 button {
     width: 100%;
     color: var(--color-text-on-dark);
@@ -264,72 +255,103 @@ button {
     margin-top: 30px;
     transition: all 0.3s ease;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', sans-serif;
 }
 
-/* Botones principales usando Rojo Lazo y Verde Hoja */
 .btn-ingreso {
     background-color: var(--color-bow);
     box-shadow: 0 5px 15px rgba(126, 38, 37, 0.2);
 }
-.btn-ingreso:hover {
-    background-color: #6A201F; /* Rojo Lazo un poco más oscuro */
-}
+.btn-ingreso:hover { background-color: #6A201F; }
 
 .btn-consumo {
     background-color: var(--color-leaf);
     box-shadow: 0 5px 15px rgba(134, 136, 89, 0.2);
 }
-.btn-consumo:hover {
-    background-color: #71734B; /* Verde Hoja un poco más oscuro */
-}
+.btn-consumo:hover { background-color: #71734B; }
 
 .btn-salida {
     background-color: var(--color-warm-wood);
     box-shadow: 0 5px 15px rgba(60, 27, 15, 0.2);
 }
-.btn-salida:hover {
-    background-color: #2F150C; /* Madera Cálida un poco más oscura */
+.btn-salida:hover { background-color: #2F150C; }
+
+.btn-registrar-calculo {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    background-color: var(--color-leaf);
+    color: var(--color-text-on-dark);
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(134, 136, 89, 0.25);
+    font-family: 'Poppins', sans-serif;
+}
+.btn-registrar-calculo:hover {
+    background-color: #71734B;
+    transform: translateY(-2px);
 }
 
-/* Responsive para pantallas pequeñas */
-@media (max-width: 1024px) {
-    .dashboard-container {
-        flex-direction: column;
-    }
-    .sidebar {
-        width: 100%;
-        padding: 25px;
-    }
-    .main-content {
-        padding: 30px;
-    }
-    .top-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-    .grid-modulos {
-        grid-template-columns: 1fr;
-    }
+/* ===== CALENDARIO - DÍAS ===== */
+.btn-dia-cal {
+    padding: 12px 0;
+    border: none;
+    background-color: #fcfaf7;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #3d2314;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
 }
-/* =====================================
-   ESTILOS DEL CARRUSEL DE INSTALACIONES
-   ===================================== */
+
+.btn-dia-cal:hover {
+    background-color: var(--color-bow);
+    color: #ffffff;
+}
+
+.btn-dia-cal.hoy {
+    border: 2px solid var(--color-bow);
+    color: var(--color-bow);
+    font-weight: 700;
+    background-color: rgba(134, 136, 89, 0.05);
+}
+
+.btn-dia-cal.seleccionado-ingreso {
+    background-color: var(--color-leaf);
+    color: #ffffff;
+}
+
+.btn-dia-cal.seleccionado-salida {
+    background-color: var(--color-bow);
+    color: #ffffff;
+}
+
+.btn-dia-cal.en-rango {
+    background-color: rgba(125, 127, 84, 0.2);
+}
+
+/* ===== CARRUSEL ===== */
 .carrusel-seccion {
     margin: 50px 0;
     text-align: center;
 }
 
 .carrusel-titulo {
+    font-family: 'Playfair Display', serif;
     font-size: 24px;
-    color: #333;
+    color: var(--color-warm-wood);
     margin-bottom: 25px;
     font-weight: 600;
 }
 
 .carrusel-container {
     position: relative;
-    max-width: 800px; /* Ancho máximo del carrusel */
+    max-width: 800px;
     margin: 0 auto;
     overflow: hidden;
     border-radius: 12px;
@@ -339,22 +361,19 @@ button {
 .carrusel-slides {
     position: relative;
     width: 100%;
-    height: 450px; /* Altura de la zona de fotos */
+    height: 450px;
     background-color: #f0f0f0;
 }
 
 .slide-item {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     opacity: 0;
     transition: opacity 0.6s ease-in-out;
     z-index: 1;
 }
 
-/* Solo el slide que tenga la clase 'activa' se va a mostrar */
 .slide-item.activa {
     opacity: 1;
     z-index: 2;
@@ -363,10 +382,9 @@ button {
 .slide-item img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Hace que la foto se adapte sin deformarse */
+    object-fit: cover;
 }
 
-/* Letrero encima de la foto */
 .slide-caption {
     position: absolute;
     bottom: 25px;
@@ -381,7 +399,6 @@ button {
     backdrop-filter: blur(5px);
 }
 
-/* Botones (Flechas) */
 .carrusel-control {
     position: absolute;
     top: 50%;
@@ -400,6 +417,7 @@ button {
     transition: all 0.3s ease;
     z-index: 10;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-top: 0;
 }
 
 .carrusel-control:hover {
@@ -408,10 +426,77 @@ button {
     color: #000;
 }
 
-.carrusel-control.prev {
-    left: 20px;
+.carrusel-control.prev { left: 20px; }
+.carrusel-control.next { right: 20px; }
+
+/* ===== TOAST ===== */
+.toast-confirmacion {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--color-juniper);
+    color: var(--color-text-on-dark);
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    font-family: 'Poppins', sans-serif;
 }
 
-.carrusel-control.next {
-    right: 20px;
+.toast-confirmacion.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== RESUMEN CONSUMOS ===== */
+.resumen-registro {
+    background-color: var(--color-candle);
+    border: 1px solid rgba(134, 136, 89, 0.2);
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 25px;
+    display: none;
+}
+
+.resumen-registro.visible { display: block; }
+
+.resumen-registro h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-warm-wood);
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--color-leaf);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(134,136,89,0.1);
+}
+
+.resumen-fila:last-child {
+    border-bottom: none;
+    font-weight: 600;
+    color: var(--color-bow);
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+/* ===== NAVEGACIÓN DE SECCIONES ===== */
+.seccion-vista { display: none; }
+.seccion-vista.activa { display: block; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .dashboard-container { flex-direction: column; }
+    .sidebar { width: 100%; padding: 25px; }
+    .main-content { padding: 30px; }
+    .top-header { flex-direction: column; align-items: flex-start; gap: 20px; }
 }

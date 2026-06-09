@@ -1,6 +1,6 @@
-// =====================================
-// LÓGICA DE MOVIMIENTO DEL CARRUSEL
-// =====================================
+// =============================================
+// CARRUSEL
+// =============================================
 document.addEventListener("DOMContentLoaded", function () {
     const slides = document.querySelectorAll(".slide-item");
     const btnPrev = document.getElementById("btn-carrusel-prev");
@@ -8,37 +8,50 @@ document.addEventListener("DOMContentLoaded", function () {
     let posicionActual = 0;
 
     function cambiarSlide(nuevaPosicion) {
-        // Le quitamos la clase 'activa' a la foto actual para que se oculte
         slides[posicionActual].classList.remove("activa");
-
-        // Si se pasa del final, regresa a la primera foto
-        if (nuevaPosicion >= slides.length) {
-            posicionActual = 0;
-        } 
-        // Si se pasa del principio, va a la última foto
-        else if (nuevaPosicion < 0) {
-            posicionActual = slides.length - 1;
-        } 
-        // Si está en el rango normal, cambia a ese número de foto
-        else {
-            posicionActual = nuevaPosicion;
-        }
-
-        // Le ponemos la clase 'activa' a la nueva foto para que aparezca
+        if (nuevaPosicion >= slides.length) posicionActual = 0;
+        else if (nuevaPosicion < 0) posicionActual = slides.length - 1;
+        else posicionActual = nuevaPosicion;
         slides[posicionActual].classList.add("activa");
     }
 
-    // Escuchar los clics en los botones
     if (btnNext && btnPrev) {
-        btnNext.addEventListener("click", function () {
-            cambiarSlide(posicionActual + 1);
-        });
-
-        btnPrev.addEventListener("click", function () {
-            cambiarSlide(posicionActual - 1);
-        });
+        btnNext.addEventListener("click", () => cambiarSlide(posicionActual + 1));
+        btnPrev.addEventListener("click", () => cambiarSlide(posicionActual - 1));
     }
-
-    // [OPCIONAL] Si quieres que se mueva solo cada 5 segundos, quita las barras '//' de abajo:
-    // setInterval(() => { cambiarSlide(posicionActual + 1); }, 5000);
 });
+
+// =============================================
+// REGISTRAR CONSUMO
+// =============================================
+document.getElementById('form-consumo')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const select  = document.getElementById('servicio');
+    const partes  = select.value.split('|');
+    const concepto = partes[0];
+
+    const datos = {
+        num_habitacion: document.getElementById('num-hab-consumo').value,
+        concepto:       concepto,
+        valor:          document.getElementById('monto').value
+    };
+
+    try {
+        const res = await fetch('server.php?accion=registrar_consumo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+        const json = await res.json();
+
+        if (json.ok) {
+            mostrarToast('Consumo registrado correctamente.');
+            document.getElementById('form-consumo').reset();
+        } else {
+            mostrarToast(json.error || 'Error al registrar consumo.', true);
+        }
+    } catch (err) {
+        mostrarToast('Error de conexión con el servidor.', true);
+    }
+}); 
